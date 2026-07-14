@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "runStarted": "2026-02-26T12:00:00Z",
+  "lastCompletedFile": "Nbs.WebApp/client-src/projects/ship-app/src/app/international/international-forms/standalone/packing-list/packing-list-pallet-detail/packing-list-pallet-detail.component.ts",
+  "completedCount": 16,
+  "totalCount": 1826,
+  "pendingFiles": [],
+  "findingsCount": {
+    "critical": 1,
+    "major": 13,
+    "minor": 4
+  },
+  "sonarStatus": "SUCCESS",
+  "qualityGate": "PASSED"
+}

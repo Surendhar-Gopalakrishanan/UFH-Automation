@@ -1,0 +1,15 @@
+{
+  "quoteId": "Quote ID",
+  "origin": "GOA, GA 403004, IN",
+  "destination": "LONDON, AL10 9TG, GB",
+  "productType": "International Air Freight",
+  "movementType": "Door-to-Door",
+  "service": "UPS Air Freight Consolidated",
+  "transitTime": "10 Days",
+  "paymentTerms": "Prepaid : DAP",
+  "cargoValue": "ARS 1,000.00",
+  "shipperCharges": "INR 95,585.99*",
+  "consigneeCharges": "INR 00.00*",
+  "totalEstimatedCharges": "INR 95,585.99*",
+  "shipmentNumber": "711027888T"
+}

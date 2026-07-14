@@ -1,0 +1,151 @@
+[
+    {
+        "mode":"air",
+        "case" : "market",
+        "productType":"International Air Freight",
+        "account":"none",
+        "movementType":"ATA",
+        "fromCountry":"united states of america",
+        "fromPort":"CHICAGO",
+        "toCountry":"united kingdom",
+        "toPort":"LONDON",
+        "incoterm":"collect",
+         "brokerage" : "no",
+         "insurance" : "yes",
+         "commodityDesc":"Aluminum Boxes",
+         "cargoValue":"25001",
+         "dimensions":"shipmentTotals",
+         "firstTimeBroker" :"yes",
+         "brokerCompany" : "test",
+         "brokerEmail" : "amrita.jha@publicissapient.com",
+         "brokerCountryCode" : "+1 (US)",
+         "brokerPhone" : "1234567890",
+         "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+ 
+         }
+ 
+     },
+
+     
+     {
+        "mode":"lcl",
+        "case" : "market",
+        "account":"none",
+        "productType":"LCL",
+        "movementType":"DTA",
+       "fromCountry":"united states of america",
+        "fromCity":"ATLANTA, GA 30010",
+        "toCountry":"China",
+        "toPort":"Shanghai",
+         "incoterm":"collect",
+         "brokerage" : "no",
+         "insurance" : "yes",
+         "commodityDesc":"Boxes or Cartons",
+         "cargoValue":"25001",
+         "dimensions":"cargoDetails",
+         "firstTimeBroker" :"yes",
+         "brokerCompany" : "test",
+         "brokerEmail" : "amrita.jha@publicissapient.com",
+         "brokerCountryCode" : "+1 (US)",
+         "brokerPhone" : "1234567890",
+       "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+ 
+    
+            }
+    },
+    
+        
+        {
+        "mode":"air",
+        "case" : "market",
+        "account":"none",
+        "productType":"North American Air Freight",
+       "movementType":"ATD",
+        "fromCountry":"united states of america",
+        "fromPort":"ATLANTA",
+        "toCountry":"canada",
+        "toCity":"TORONTO, ON L4K1V8",
+         "incoterm":"collect",
+         "brokerage" : "no",
+         "insurance" : "NA",
+         "commodityDesc":"Aluminum Boxes",
+         "cargoValue":"25001",
+         "dimensions":"cargoDetails",
+         "commodityDesc":"Aluminum Boxes",
+         "cargoValue":"1000",
+         "quantity":"1",
+            "weightPerPiece":"150",
+            "length":"1",
+            "width":"1",
+            "height":"1",
+         "firstTimeBroker" :"yes",
+     "brokerCompany" : "test",
+     "brokerEmail" : "shallu.verma@publicissapient.com",
+     "brokerCountryCode" : "+1 (US)",
+     "brokerPhone" : "1234567890",
+         "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com"
+ 
+         }
+ 
+     }
+]

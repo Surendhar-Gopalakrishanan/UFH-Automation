@@ -1,0 +1,115 @@
+[
+    {
+      "nonConfHeader":"Special Handling - Lithium Batteries",
+      "nonConfReason":"Lithium Batteries",
+       "mode":"air",
+       "case" : "market",
+       "productType":"International Air Freight",
+       "account":"none",
+      "movementType":"DTD",
+      "fromCountry":"India",
+      "fromCity":"GOA, GA 403004",
+       "toCountry":"united kingdom",
+      "toCity":"LONDON, AL10 9TG",
+        "incoterm":"Collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Lithium Ion Battery Packs (Hazardous)",
+        "cargoValue":"1000",
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+        "cargoDetails" :
+       {
+         
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+
+        }
+    },
+   {
+    "nonConfHeader":" Special Handling - Hazardous Goods ",
+      "nonConfReason":"Lithium Batteries",
+       "mode":"lcl",
+       "case" : "market",
+       "account":"none",
+       "movementType":"DTD",
+       "productType":"LCL",
+      "fromCountry":"united states of america",
+       "fromCity":"ATLANTA, GA 30010",
+        "toCountry":"japan",
+       "toCity":"TOKYO, 019-1311",
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Lithium Batteries For Computers", 
+        "cargoValue":"1000",
+        "cargoDetails" :
+       {
+         
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+        "brokerCompany" : "test",
+        "brokerEmail" : "shallu.verma@publicissapient.com",
+        "brokerCountryCode" : "+1 (US)",
+        "brokerPhone" : "1234567890",
+       "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+
+   
+       }
+   }
+]

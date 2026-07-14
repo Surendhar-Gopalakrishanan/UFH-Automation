@@ -1,0 +1,110 @@
+[
+  {
+    "column1": "PICK UP2",
+    "column2": " 333 KG/CBM ",
+    "column3": "USD 50.47",
+    "column4": "USD 175.84"
+  },
+  {
+    "column1": "FORWARDING FEE2",
+    "column2": " SHPMT ",
+    "column3": "USD 125.00",
+    "column4": "-"
+  },
+  {
+    "column1": "DELIVERY2",
+    "column2": " KGS ",
+    "column3": "USD 0.33",
+    "column4": "USD 100.43"
+  },
+  {
+    "column1": "BUNDLE - DESTINATION2",
+    "column2": " SHPMT ",
+    "column3": "USD 89.05",
+    "column4": "-"
+  },
+  {
+    "column1": "OCEAN FRT. LCL1",
+    "column2": " W/M ",
+    "column3": "USD 78.00",
+    "column4": "USD 78.00"
+  },
+  {
+    "column1": "LCL CONTAINER FREIGHT STATION-DEST2",
+    "column2": " W/M ",
+    "column3": "USD 61.46",
+    "column4": "USD 61.46"
+  },
+  {
+    "column1": "FUEL SURCHARGE - ORIG2",
+    "column2": " PCT ",
+    "column3": "25.00%",
+    "column4": "-"
+  },
+  {
+    "column1": "JAPAN CUSTOMS ADVANCE MANIFEST1",
+    "column2": " BOL ",
+    "column3": "USD 35.00",
+    "column4": "USD 35.00"
+  },
+  {
+    "column1": "EXPORT DECLARATION (US SHPPRS)2",
+    "column2": " SHPMT ",
+    "column3": "USD 35.00",
+    "column4": "-"
+  },
+  {
+    "column1": "VGM COORDINATION SERVICES FEE2",
+    "column2": " SHPMT ",
+    "column3": "USD 35.00",
+    "column4": "-"
+  },
+  {
+    "column1": "LCL/CFS (INTL/INTL)1",
+    "column2": " W/M ",
+    "column3": "USD 15.00",
+    "column4": "USD 15.00"
+  },
+  {
+    "column1": "TERMINAL HANDLING CHARGE - DEST1",
+    "column2": " W/M ",
+    "column3": "USD 8.37",
+    "column4": "USD 8.37"
+  },
+  {
+    "column1": "EMERGENCY INTERMODAL SURCHARGE1",
+    "column2": " W/M ",
+    "column3": "USD 7.00",
+    "column4": "USD 7.00"
+  },
+  {
+    "column1": "CHASSIS SURCHG1",
+    "column2": " W/M ",
+    "column3": "USD 3.00",
+    "column4": "USD 3.00"
+  },
+  {
+    "column1": "EMERGENCY BUNKER1",
+    "column2": " W/M ",
+    "column3": "USD 3.00",
+    "column4": "USD 3.00"
+  },
+  {
+    "column1": "EQUIP IMBALANCE2",
+    "column2": " W/M ",
+    "column3": "USD 3.00",
+    "column4": "USD 3.00"
+  },
+  {
+    "column1": "VERY LOW SULFUR FUEL SURCHARGE1",
+    "column2": " W/M ",
+    "column3": "USD 2.00",
+    "column4": "USD 2.00"
+  },
+  {
+    "column1": "NON CONFORMING CARGO1",
+    "column2": " TBD ",
+    "column3": "TBD",
+    "column4": "TBD"
+  }
+]

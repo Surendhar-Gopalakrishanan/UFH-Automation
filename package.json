@@ -1,0 +1,29 @@
+{
+  "name": "playwright_poc",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test:delegate": "npx playwright test tests/delegateControl/ tests/direct-bookings/  --grep \"@dcsanity\" --headed",
+    "test:sanity": "npx playwright test tests/runner.spec.js  tests/independent-features/account-linking.spec.js tests/guest-user/guest-user-alltabsloading.spec.js --headed",
+    "test:multilane": "npx playwright test tests/multilane --headed",
+    "mcp:start": "node mcp/server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project.",
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^22.7.4",
+    "zod": "^4.4.3"
+  },
+  "dependencies": {
+    "expect.js": "^0.3.1",
+    "mssql": "^11.0.1",
+    "playwright": "^1.60.0"
+  },
+  "directories": {
+    "test": "tests"
+  }
+}

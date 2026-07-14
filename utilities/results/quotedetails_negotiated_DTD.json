@@ -1,0 +1,16 @@
+{
+  "quoteId": "Quote ID 372846432",
+  "origin": "QINGDAO, CN",
+  "destination": "BATAVIA, 60510, US",
+  "productType": "Ocean FCL",
+  "movementType": "Door-to-Door",
+  "service": "Standard FCL",
+  "transitTime": "29 Days",
+  "paymentTerms": "Collect : EXW",
+  "cargoValue": "ARS 1,000.00",
+  "consigneeAccountNumber": "070169594",
+  "estChargeableWeight": "070169594",
+  "shipperCharges": "USD 0.00*",
+  "consigneeCharges": "USD 12,135.86*",
+  "totalEstimatedCharges": "USD 12,135.86*"
+}

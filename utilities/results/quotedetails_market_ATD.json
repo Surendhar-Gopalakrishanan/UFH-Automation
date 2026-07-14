@@ -1,0 +1,15 @@
+{
+  "quoteId": "Quote ID",
+  "origin": "CHICAGO - CHI CENTER, CHICAGO - CHI, IL, US",
+  "destination": "LONDON, AL10 9TG, GB",
+  "productType": "International Air Freight",
+  "movementType": "Airport-to-Door",
+  "service": "UPS Air Freight Consolidated",
+  "transitTime": "7 Days",
+  "paymentTerms": "Collect : FCA",
+  "cargoValue": "ARS 1,000.00",
+  "shipperCharges": "USD 125.00*",
+  "consigneeCharges": "USD 317.23*",
+  "totalEstimatedCharges": "USD 442.23*",
+  "shipmentNumber": "7110278901"
+}

@@ -1,0 +1,35 @@
+import { test, expect } from '@playwright/test';
+
+test('track', async ({ page }) => {
+  await page.goto('https://scsappsuat.ups.com/');
+  await page.goto('https://scsappsuat.ups.com/forwardinghub/us/en/');
+  await page.goto('https://scsappsuat.ups.com/forwardinghub/us/en/quotes/ngflow');
+  await page.getByRole('link', { name: 'Login' }).click();
+  await page.getByLabel('Email or Username').click();
+  await page.getByLabel('Email or Username').fill('amritajha');
+  await page.getByRole('button', { name: 'Continue ' }).click();
+  await page.getByLabel('Password', { exact: true }).click();
+  await page.getByLabel('Password', { exact: true }).fill('Helloamrita@123');
+  await page.getByRole('button', { name: 'Log In ' }).click();
+  await page.getByRole('link', { name: 'Track' }).click();
+  await expect(page.getByRole('tab', { name: 'ACTIVE SHIPMENTS' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'ONLINE BOOKING REQUESTS' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'PAST SHIPMENTS' })).toBeVisible();
+  await expect(page.locator('#pn_id_13')).toBeVisible();
+  await page.locator('#pn_id_14').click();
+  await expect(page.locator('#pn_id_16')).toBeVisible();
+  await expect(page.locator('#pn_id_18')).toBeVisible();
+  await expect(page.locator('#pn_id_20')).toBeVisible();
+  await expect(page.locator('div').filter({ hasText: /^To navigate, press the arrow keys\.$/ }).nth(1)).toBeVisible();
+  await page.locator('#pn_id_13 div').nth(3).click();
+  //await page.locator('#pn_id_14 span').nth(1).click();
+  await page.getByLabel('Origin').click();
+  await page.getByLabel('Destination').click();
+  await page.getByRole('tab', { name: 'ONLINE BOOKING REQUESTS' }).click();
+  await expect(page.getByText('Booking Requests UPS Shipment')).toBeVisible();
+  await page.getByRole('tab', { name: 'Track a Shipment' }).click();
+  await page.getByPlaceholder('Tracking Number').click();
+  await page.getByPlaceholder('Tracking Number').fill('2222222222');
+  await page.getByLabel('Get Tracking Details').click();
+  //await expect(page.getByRole('heading', { name: 'Shipment Not Found' })).toBeVisible();
+});

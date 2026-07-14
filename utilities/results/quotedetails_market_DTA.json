@@ -1,0 +1,15 @@
+{
+  "quoteId": "Quote ID",
+  "origin": "CHICAGO, IL 60005, US",
+  "destination": "BELFAST CENTER, LONDONDERRY, GB",
+  "productType": "International Air Freight",
+  "movementType": "Door-to-Airport",
+  "service": "UPS Air Freight Consolidated",
+  "transitTime": "9 Days",
+  "paymentTerms": "Collect : EXW",
+  "cargoValue": "ARS 1,000.00",
+  "shipperCharges": "USD 0.00*",
+  "consigneeCharges": "USD 5,712.47*",
+  "totalEstimatedCharges": "USD 5,712.47*",
+  "shipmentNumber": "7110278890"
+}

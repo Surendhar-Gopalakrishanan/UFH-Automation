@@ -1,0 +1,103 @@
+{
+  "Pricing": {
+    "isPrimary": false,
+    "originDestination": {
+      "originLocation": {
+        "countryCode": "US",
+        "city": "ATLANTA",
+        "postalCode": "31198",
+        "address": "ATLANTA CENTER, ATLANTA, GA",
+        "state": "GA",
+        "region": "North America"
+      },
+      "destinationLocation": {
+        "countryCode": "US",
+        "city": "MEXIA CROSSING",
+        "postalCode": "36458",
+        "address": "",
+        "state": "AL",
+        "region": "North America"
+      },
+      "originServiceCenter": {
+        "code": "ATL",
+        "beyondPointCode": "B1",
+        "ratedOver": "ATL"
+      },
+      "destinationServiceCenter": {
+        "code": "PNS",
+        "beyondPointCode": "B3",
+        "ratedOver": "PNS"
+      },
+      "isPickupRequired": false,
+      "isDeliverToConsignee": true,
+      "shipperAccountId": null,
+      "consigneeAccountId": null,
+      "thirdPartyAccountId": null
+    },
+    "cargoDetails": {
+      "shipmentPieces": [
+        {
+          "packageType": "Pallets",
+          "quantity": "",
+          "weight": "",
+          "length": "",
+          "width": "",
+          "height": "",
+          "shipmentWeightUnitOfMeasureTypeCode": "LB",
+          "shipmentDimensionalUnitOfMeasureTypeCode": "IN"
+        }
+      ],
+      "ShipmentActualWeightUnitOfMeasureTypeCode": "LB",
+      "shipmentDimensionalUnitOfMeasureTypeCode": "LB",
+      "cargoCommodityDetail": {
+        "Description": "Art Books",
+        "Value": 100,
+        "Currency": "AUD",
+        "isStackable": 0,
+        "isTiltable": 0,
+        "isForkliftable": 0
+      }
+    },
+    "shipmentTotals": {
+      "totalWeight": "1253.57",
+      "totalVolume": "100",
+      "totalQuantity": "100",
+      "packageType": "Pallets",
+      "isShipmentTotalsSelected": true,
+      "shipmentWeightUnitOfMeasureTypeCode": "lb",
+      "shipmentDimensionalUnitOfMeasureTypeCode": "ft"
+    },
+    "incoTerms": {
+      "paymentTermTypeCode": null,
+      "fcaDeliveryLocation": null,
+      "incoTermType": "collect",
+      "isShipperPaysForBrokerage": false,
+      "IsShipperPaysForDeliver": false
+    },
+    "ServiceTypes": [
+      "DF",
+      "D2",
+      "AM"
+    ],
+    "preferredRateType": 2,
+    "shipmentType": "AIR",
+    "currencyCode": "AED",
+    "IsLengthWidthInterchangeable": false,
+    "IsHazmat": false,
+    "IsOverSizedFreight": false,
+    "nonConformalReasons": [],
+    "transportationProtectiveServices": null,
+    "temperatureControlType": null,
+    "isAllMode": false,
+    "isGuided": false,
+    "isBrokerageOpted": false,
+    "isExportBrokerageOpted": false,
+    "isInsuranceOpted": false,
+    "isValuationChargeOpted": false
+  },
+  "quoteInstanceId": "da8f3ff1-632f-4d3f-b3e5-ef5410b28879",
+  "templateId": null,
+  "isRecentQuoteRequested": false,
+  "templateJson": "\\u007B\\u0022sourceDetails\\u0022\\u003A\\u007B\\u0022originSelectionType\\u0022\\u003Afalse,\\u0022destinationSelectionType\\u0022\\u003Afalse,\\u0022isSectionComplete\\u0022\\u003Afalse,\\u0022category\\u0022\\u003A\\u0022ATD\\u0022,\\u0022fromCountry\\u0022\\u003A\\u007B\\u0022serviceCenterCount\\u0022\\u003A145,\\u0022hasState\\u0022\\u003Atrue,\\u0022hasPostalCode\\u0022\\u003Atrue,\\u0022fclPortCount\\u0022\\u003A48,\\u0022lclPortCount\\u0022\\u003A21,\\u0022quoteThreshold\\u0022\\u003Anull,\\u0022id\\u0022\\u003A224,\\u0022name\\u0022\\u003A\\u0022United States Of America\\u0022,\\u0022code\\u0022\\u003A\\u0022US\\u0022,\\u0022isPostalCode\\u0022\\u003A\\u0022True\\u0022,\\u0022currencyCode\\u0022\\u003A\\u0022USD\\u0022,\\u0022isdCode\\u0022\\u003A\\u00221\\u0022,\\u0022regionName\\u0022\\u003A\\u0022North America\\u0022,\\u0022phoneNoMinLength\\u0022\\u003A1,\\u0022phoneNoMaxLength\\u0022\\u003A10,\\u0022isCxEnabled\\u0022\\u003Afalse\\u007D,\\u0022toCountry\\u0022\\u003A\\u007B\\u0022serviceCenterCount\\u0022\\u003A145,\\u0022hasState\\u0022\\u003Atrue,\\u0022hasPostalCode\\u0022\\u003Atrue,\\u0022fclPortCount\\u0022\\u003A48,\\u0022lclPortCount\\u0022\\u003A21,\\u0022quoteThreshold\\u0022\\u003Anull,\\u0022id\\u0022\\u003A224,\\u0022name\\u0022\\u003A\\u0022United States Of America\\u0022,\\u0022code\\u0022\\u003A\\u0022US\\u0022,\\u0022isPostalCode\\u0022\\u003A\\u0022True\\u0022,\\u0022currencyCode\\u0022\\u003A\\u0022USD\\u0022,\\u0022isdCode\\u0022\\u003A\\u00221\\u0022,\\u0022regionName\\u0022\\u003A\\u0022North America\\u0022,\\u0022phoneNoMinLength\\u0022\\u003A1,\\u0022phoneNoMaxLength\\u0022\\u003A10,\\u0022isCxEnabled\\u0022\\u003Afalse\\u007D,\\u0022manuallySelectedOceanPort\\u0022\\u003A\\u007B\\u0022from\\u0022\\u003Anull,\\u0022to\\u0022\\u003Anull\\u007D,\\u0022fromCity\\u0022\\u003A\\u007B\\u0022id\\u0022\\u003A6710,\\u0022code\\u0022\\u003A\\u0022ATL\\u0022,\\u0022name\\u0022\\u003A\\u0022ATLANTA\\u0022,\\u0022city\\u0022\\u003A\\u0022ATLANTA\\u0022,\\u0022state\\u0022\\u003A\\u0022GA\\u0022,\\u0022stateDescription\\u0022\\u003A\\u0022GA\\u0022,\\u0022postalCode\\u0022\\u003A\\u002231198\\u0022,\\u0022countryCode\\u0022\\u003A\\u0022US\\u0022,\\u0022beyondPoint\\u0022\\u003A\\u0022B1\\u0022,\\u0022ratedOverLocation\\u0022\\u003A\\u0022ATL\\u0022,\\u0022port\\u0022\\u003Anull,\\u0022validationResult\\u0022\\u003A\\u007B\\u0022overrideIsValid\\u0022\\u003Afalse,\\u0022errors\\u0022\\u003A[],\\u0022isValid\\u0022\\u003Atrue\\u007D,\\u0022isValid\\u0022\\u003Atrue,\\u0022errorType\\u0022\\u003A\\u0022None\\u0022,\\u0022completeAddr\\u0022\\u003A\\u0022ATLANTA CENTER, ATLANTA, GA\\u0022\\u007D,\\u0022toCity\\u0022\\u003Anull,\\u0022isEmbargoedCountry\\u0022\\u003Afalse,\\u0022pickup\\u0022\\u003Afalse,\\u0022consignee\\u0022\\u003Atrue,\\u0022frombusinessAddress\\u0022\\u003Anull,\\u0022tobusinessAddress\\u0022\\u003A\\u007B\\u0022displayAddress\\u0022\\u003A\\u0022MEXIA CROSSING, AL 36458\\u0022,\\u0022country\\u0022\\u003A\\u0022US\\u0022,\\u0022city\\u0022\\u003A\\u0022MEXIA CROSSING\\u0022,\\u0022postal_code\\u0022\\u003A\\u002236458\\u0022,\\u0022state\\u0022\\u003A\\u0022AL\\u0022,\\u0022stateCode\\u0022\\u003A\\u0022AL\\u0022,\\u0022fullAddressConcatenated\\u0022\\u003A\\u0022\\u0022,\\u0022streetAddress\\u0022\\u003A\\u0022MEXIA CROSSING, AL 36458\\u0022,\\u0022addressLine1\\u0022\\u003A\\u0022\\u0022\\u007D,\\u0022originOceanDoor\\u0022\\u003Anull,\\u0022destinationOceanDoor\\u0022\\u003Anull,\\u0022originPort\\u0022\\u003Anull,\\u0022destinationPort\\u0022\\u003Anull,\\u0022serviceCenter\\u0022\\u003A\\u007B\\u0022originServiceCenter\\u0022\\u003Anull,\\u0022destinationServiceCenter\\u0022\\u003A\\u007B\\u0022beyondPointCode\\u0022\\u003A\\u0022B3\\u0022,\\u0022code\\u0022\\u003A\\u0022PNS\\u0022,\\u0022isCityEmbargoed\\u0022\\u003Afalse,\\u0022name\\u0022\\u003A\\u0022PENSACOLA\\u0022,\\u0022city\\u0022\\u003A\\u0022MEXIA CROSSING\\u0022,\\u0022ratedOverPoint\\u0022\\u003A\\u0022PNS\\u0022,\\u0022postalCode\\u0022\\u003A\\u002236458\\u0022,\\u0022stateDescription\\u0022\\u003A\\u0022AL\\u0022,\\u0022serviceCenterLocation\\u0022\\u003A\\u007B\\u0022address\\u0022\\u003A\\u0022\\u0022,\\u0022city\\u0022\\u003A\\u0022MEXIA CROSSING\\u0022,\\u0022countryCode\\u0022\\u003A\\u0022US\\u0022,\\u0022isPostalCodeAvailable\\u0022\\u003Atrue,\\u0022postalCode\\u0022\\u003A\\u002236458\\u0022,\\u0022stateDescription\\u0022\\u003A\\u0022AL\\u0022,\\u0022type\\u0022\\u003Anull,\\u0022stateId\\u0022\\u003A\\u0022AL\\u0022\\u007D,\\u0022completeAddr\\u0022\\u003A\\u0022MEXIA CROSSING, AL 36458\\u0022,\\u0022displayAddress\\u0022\\u003A\\u0022MEXIA CROSSING, AL 36458\\u0022\\u007D\\u007D,\\u0022isNaafCountry\\u0022\\u003Atrue,\\u0022isExpeditedCountry\\u0022\\u003Afalse,\\u0022accountDetails\\u0022\\u003A\\u007B\\u0022isOriginAccountNumFromAB\\u0022\\u003Afalse,\\u0022isDestAccountNumFromAB\\u0022\\u003Afalse\\u007D,\\u0022addressDetails\\u0022\\u003A\\u007B\\u007D,\\u0022accountNumbers\\u0022\\u003A\\u007B\\u0022thirdPartyAccNumber\\u0022\\u003Anull\\u007D,\\u0022isReQuote\\u0022\\u003Afalse,\\u0022typeOfMode\\u0022\\u003A\\u0022air\\u0022,\\u0022accountAddress\\u0022\\u003A\\u007B\\u0022accountOriginAddress\\u0022\\u003Anull,\\u0022accountDestinationAddress\\u0022\\u003Anull\\u007D,\\u0022oceanAddonsDoorOrigin\\u0022\\u003Anull,\\u0022includeNearbyRouteOptionsOrigin\\u0022\\u003Anull,\\u0022oceanAddonsDoorDestination\\u0022\\u003Anull,\\u0022includeNearbyRouteOptionsDestination\\u0022\\u003Anull,\\u0022airAddonsDoorOrigin\\u0022\\u003Anull,\\u0022airAddonsDoorDestination\\u0022\\u003Anull,\\u0022isNaaf\\u0022\\u003Atrue,\\u0022manualQuoteOverride\\u0022\\u003Afalse,\\u0022restrictedRateDetails\\u0022\\u003Anull,\\u0022isInternationalNaaf\\u0022\\u003Afalse,\\u0022isAccordionVisited\\u0022\\u003Atrue\\u007D,\\u0022shippingMode\\u0022\\u003A\\u007B\\u0022modeType\\u0022\\u003A\\u0022air\\u0022,\\u0022isSectionComplete\\u0022\\u003Afalse,\\u0022isAccordionVisited\\u0022\\u003Atrue\\u007D,\\u0022cargoDetails\\u0022\\u003A\\u007B\\u0022isSectionComplete\\u0022\\u003Afalse,\\u0022isNonConfirmationalCargo\\u0022\\u003Afalse,\\u0022isNonConfirmationalCargoSecondary\\u0022\\u003Afalse,\\u0022isStackable\\u0022\\u003A0,\\u0022isTiltable\\u0022\\u003A0,\\u0022isForkliftable\\u0022\\u003A0,\\u0022activeUnit\\u0022\\u003A\\u0022LB_INCH\\u0022,\\u0022manual_dimensions\\u0022\\u003A[\\u007B\\u0022inputPieces\\u0022\\u003A\\u0022\\u0022,\\u0022inputWeightPerPiece\\u0022\\u003A\\u0022\\u0022,\\u0022inputLength\\u0022\\u003A\\u0022\\u0022,\\u0022inputWidth\\u0022\\u003A\\u0022\\u0022,\\u0022inputHeight\\u0022\\u003A\\u0022\\u0022,\\u0022inputType\\u0022\\u003A\\u0022Pallets\\u0022\\u007D],\\u0022comDesc\\u0022\\u003A\\u007B\\u0022id\\u0022\\u003A29297,\\u0022name\\u0022\\u003A\\u0022Art Books\\u0022,\\u0022isManual\\u0022\\u003Afalse,\\u0022isProhibited\\u0022\\u003Afalse,\\u0022isHazardous\\u0022\\u003Afalse,\\u0022isLithium\\u0022\\u003Afalse,\\u0022isTrigger\\u0022\\u003Afalse,\\u0022isTemperatureControlRequired\\u0022\\u003Afalse,\\u0022triggerDescription\\u0022\\u003A\\u0022\\u0022,\\u0022productType\\u0022\\u003A\\u0022NAAF\\u0022,\\u0022additionNotes\\u0022\\u003A\\u0022NULL\\u0022,\\u0022isAccountMapped\\u0022\\u003Afalse,\\u0022isHealthCareCommodity\\u0022\\u003Afalse,\\u0022isRestricted\\u0022\\u003Afalse\\u007D,\\u0022cargoValue\\u0022\\u003A\\u0022100\\u0022,\\u0022isCargoValueTriggered\\u0022\\u003Atrue,\\u0022isCargoInsuranceOpted\\u0022\\u003Afalse,\\u0022isCargoValuationChargeOpted\\u0022\\u003Afalse,\\u0022currency\\u0022\\u003A\\u0022AUD\\u0022,\\u0022isPersonalGoods\\u0022\\u003A1,\\u0022isCommodityRequireSpecialHandling\\u0022\\u003Anull,\\u0022isShipmentTotalsSelected\\u0022\\u003Atrue,\\u0022shipmentTotalsEstimatedChargeableWeight\\u0022\\u003A\\u00221253.57\\u0022,\\u0022shipmentTotalsWeightUnit\\u0022\\u003A\\u0022lb\\u0022,\\u0022shipmentTotalsDimensionalUnit\\u0022\\u003A\\u0022ft\\u0022,\\u0022shipmentTotalsChargableWeightUnit\\u0022\\u003A\\u0022lb\\u0022,\\u0022shipmentTotalsActiveUnit\\u0022\\u003A\\u0022LB_FT3\\u0022,\\u0022manual_volume\\u0022\\u003A[\\u007B\\u0022packageType\\u0022\\u003A\\u0022Pallets\\u0022,\\u0022totalQuantity\\u0022\\u003A\\u0022100\\u0022,\\u0022totalWeight\\u0022\\u003A\\u00221253.57\\u0022,\\u0022totalVolume\\u0022\\u003A\\u0022100\\u0022\\u007D],\\u0022typeOfShipment\\u0022\\u003A0,\\u0022displayEstChargableWeight\\u0022\\u003A\\u00221253.57\\u0022,\\u0022displayEstChargableWeightInSelUnit\\u0022\\u003A\\u00221253.57\\u0022,\\u0022displayActualWeight\\u0022\\u003A\\u00221253.57\\u0022,\\u0022displayNumOfPieces\\u0022\\u003A\\u0022100\\u0022,\\u0022totalDimensioanlWeightInKg\\u0022\\u003A0,\\u0022totalActualWeightInKg\\u0022\\u003A0,\\u0022displayTotalVolume\\u0022\\u003A0,\\u0022cargoValueThreshold\\u0022\\u003A500000,\\u0022totalDensity\\u0022\\u003A0,\\u0022isLengthWidthInterchangeable\\u0022\\u003Afalse,\\u0022isOverSized\\u0022\\u003Afalse,\\u0022weightUnit\\u0022\\u003A\\u0022LB\\u0022,\\u0022dimensionalUnit\\u0022\\u003A\\u0022IN\\u0022,\\u0022chargableWeightUnit\\u0022\\u003A\\u0022LB\\u0022,\\u0022isAccordionVisited\\u0022\\u003Atrue\\u007D,\\u0022specialHandling\\u0022\\u003A\\u007B\\u0022isNonConfirmational\\u0022\\u003Afalse,\\u0022isSectionComplete\\u0022\\u003Afalse,\\u0022selectedSpecialHandling\\u0022\\u003A\\u0022general_cargo\\u0022,\\u0022isHazardous\\u0022\\u003Afalse,\\u0022isTemperatureControlled\\u0022\\u003Afalse,\\u0022temperatureControlType\\u0022\\u003Anull,\\u0022isTps\\u0022\\u003Anull,\\u0022tpsType\\u0022\\u003Anull,\\u0022isSsrS\\u0022\\u003Anull,\\u0022isDedicatedTruck\\u0022\\u003Afalse,\\u0022dedicatedTruckService\\u0022\\u003Anull,\\u0022pickupTruckType\\u0022\\u003Anull,\\u0022deliveryTruckType\\u0022\\u003Anull,\\u0022isPickupTruckCustomQuote\\u0022\\u003Afalse,\\u0022isDeliveryTruckCustomQuote\\u0022\\u003Afalse,\\u0022isAccordionVisited\\u0022\\u003Atrue\\u007D,\\u0022paymentTermsDetails\\u0022\\u003A\\u007B\\u0022activeTab\\u0022\\u003A\\u0022collect\\u0022,\\u0022selectedIncoterm\\u0022\\u003Anull,\\u0022isSectionComplete\\u0022\\u003Afalse,\\u0022selectedPaymentTerm\\u0022\\u003A\\u00221\\u0022,\\u0022paymentTermType\\u0022\\u003A\\u0022collect\\u0022,\\u0022incotermBrokerageDetails\\u0022\\u003Anull,\\u0022paymentTermsAccountDetails\\u0022\\u003A\\u007B\\u0022prepaidAccountId\\u0022\\u003Anull,\\u0022prepaidAccountNumber\\u0022\\u003Anull,\\u0022collectAccountId\\u0022\\u003Anull,\\u0022collectAccountNumber\\u0022\\u003Anull,\\u0022thirdpartyAccountId\\u0022\\u003Anull,\\u0022companyName\\u0022\\u003Anull\\u007D,\\u0022SPaysbrokerage\\u0022\\u003Afalse,\\u0022SPaysdelivery\\u0022\\u003Afalse,\\u0022fcaDeliveryLocation\\u0022\\u003Anull,\\u0022isNonConfirmational\\u0022\\u003Afalse,\\u0022isAccordionVisited\\u0022\\u003Atrue\\u007D\\u007D",
+  "isGuestQuote": "N"
+}

@@ -1,0 +1,103 @@
+[
+  
+    {
+       "mode":"fcl",
+       "case":"negotiated",
+       "account":"consignee",
+        "movementType":"DTD",
+        "productType":"FCL",
+        "fromCountry":"china mainland",
+        "fromCity":"qingdao",
+        "toAccount":"070169594",
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Agricultural Equipment and Parts",
+        "cargoValue":"1000",
+        "quantity":"2",
+             "containerSize":"20",
+             "firstTimeBroker" :"yes",
+             "brokerCompany" : "test",
+             "brokerEmail" : "shallu.verma@publicissapient.com",
+             "brokerCountryCode" : "+1 (US)",
+             "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+
+        }
+
+    },
+    
+     {
+        "mode":"fcl",
+        "case":"negotiated",
+        "account":"none",
+         "movementType":"ATA",
+         "productType":"FCL",
+         "fromCountry":"china mainland",
+        "fromPort":"SHANGHAI",
+         "toCountry":"united states of america",
+        "toPort":"ATLANTA",
+         "incoterm":"thirdparty",
+         "accountTP":"070169594",
+         "brokerage" : "no",
+         "insurance" : "yes",
+         "commodityDesc":"Aluminum Boxes",
+         "cargoValue":"1000",
+         "quantity":"10",
+         "weightPerPiece":"20",
+         "length":"10",
+         "width":"10",
+         "height":"10",
+         "firstTimeBroker" :"yes",
+     "brokerCompany" : "test",
+     "brokerEmail" : "shallu.verma@publicissapient.com",
+     "brokerCountryCode" : "+1 (US)",
+     "brokerPhone" : "1234567890",
+         "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com"
+ 
+         }
+ 
+     }
+
+    
+]

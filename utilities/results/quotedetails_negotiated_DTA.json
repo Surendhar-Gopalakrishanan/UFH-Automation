@@ -1,0 +1,15 @@
+{
+  "quoteId": "Quote ID 846665228",
+  "origin": "NINGBO, 315000, CN",
+  "destination": "NEW YORK, NY (USNYC) US",
+  "productType": "Standard LCL",
+  "movementType": "Door-to-Port",
+  "service": "Standard LCL",
+  "transitTime": "33 Days",
+  "paymentTerms": "Third Party : EXW",
+  "cargoValue": "ARS 1,000.00",
+  "shipperCharges": "USD 0.00*",
+  "consigneeCharges": "USD 0.00*",
+  "totalEstimatedCharges": "USD 555.16*",
+  "shipmentNumber": "3505079534"
+}

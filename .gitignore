@@ -1,0 +1,12 @@
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Playwright
+/playwright/.auth/
+.git-remote-head.txt
+set-summary-api-env.ps1
+debug-*.png
+.npmrc

@@ -1,0 +1,15 @@
+{
+  "quoteId": "Quote ID",
+  "origin": "CHICAGO - CHI CENTER, CHICAGO - CHI, IL, US",
+  "destination": "BELFAST CENTER, LONDONDERRY, GB",
+  "productType": "International Air Freight",
+  "movementType": "Airport-to-Airport",
+  "service": "UPS Air Freight Consolidated",
+  "transitTime": "8 Days",
+  "paymentTerms": "Collect : FCA",
+  "cargoValue": "ARS 1,000.00",
+  "shipperCharges": "USD 608.45*",
+  "consigneeCharges": "USD 4,653.93*",
+  "totalEstimatedCharges": "USD 5,262.38*",
+  "shipmentNumber": "7110278912"
+}

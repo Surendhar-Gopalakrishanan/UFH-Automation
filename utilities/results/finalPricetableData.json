@@ -1,0 +1,78 @@
+[
+  {
+    "dt": "Charge",
+    "dd": "Charge Amount"
+  },
+  {
+    "dt": "PICK UP2",
+    "dd": "USD 175.84"
+  },
+  {
+    "dt": "FORWARDING FEE2",
+    "dd": "USD 125.00"
+  },
+  {
+    "dt": "DELIVERY2",
+    "dd": "USD 100.43"
+  },
+  {
+    "dt": "BUNDLE - DESTINATION2",
+    "dd": "USD 89.05"
+  },
+  {
+    "dt": "OCEAN FRT. LCL1",
+    "dd": "USD 78.00"
+  },
+  {
+    "dt": "LCL CONTAINER FREIGHT STATION-DEST2",
+    "dd": "USD 61.46"
+  },
+  {
+    "dt": "FUEL SURCHARGE - ORIG2",
+    "dd": "USD 43.96"
+  },
+  {
+    "dt": "JAPAN CUSTOMS ADVANCE MANIFEST1",
+    "dd": "USD 35.00"
+  },
+  {
+    "dt": "EXPORT DECLARATION (US SHPPRS)2",
+    "dd": "USD 35.00"
+  },
+  {
+    "dt": "VGM COORDINATION SERVICES FEE2",
+    "dd": "USD 35.00"
+  },
+  {
+    "dt": "LCL/CFS (INTL/INTL)1",
+    "dd": "USD 15.00"
+  },
+  {
+    "dt": "TERMINAL HANDLING CHARGE - DEST1",
+    "dd": "USD 8.37"
+  },
+  {
+    "dt": "EMERGENCY INTERMODAL SURCHARGE1",
+    "dd": "USD 7.00"
+  },
+  {
+    "dt": "CHASSIS SURCHG1",
+    "dd": "USD 3.00"
+  },
+  {
+    "dt": "EMERGENCY BUNKER1",
+    "dd": "USD 3.00"
+  },
+  {
+    "dt": "EQUIP IMBALANCE2",
+    "dd": "USD 3.00"
+  },
+  {
+    "dt": "VERY LOW SULFUR FUEL SURCHARGE1",
+    "dd": "USD 2.00"
+  },
+  {
+    "dt": "NON CONFORMING CARGO1",
+    "dd": "TBD"
+  }
+]

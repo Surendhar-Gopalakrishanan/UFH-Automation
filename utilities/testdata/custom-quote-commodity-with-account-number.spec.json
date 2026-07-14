@@ -1,0 +1,441 @@
+[
+  
+    {
+       "mode":"air",
+       "case":"Prohibited Commodity-NAAF-With-Valid-Account",
+       "account":"both",
+        "movementType":"DTD",
+        "productType":"North American Air Freight",
+        "fromAccount":"708698030",
+        "isValidAccountNumber": true,
+        "toAccount":"541779310",
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Palladium",
+        "commodityType":"Prohibited",
+        "cargoValue":"1000",
+        "cargoDetails" :
+       {
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+
+        }
+
+    },
+    {
+       "mode":"air",
+       "case":"Prohibited Commodity-NAAF-Without-Valid-Account",
+       "account":"both",
+        "movementType":"DTD",
+        "productType":"North American Air Freight",
+        "fromAccount":"704084532",
+        "isValidAccountNumber": false,
+        "toAccount":"541779310",
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Palladium",
+        "commodityType":"Prohibited",
+        "cargoValue":"1000",
+        "cargoDetails" :
+       {
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+
+        }
+
+    },
+    {
+       "mode":"air",
+       "case":"Prohibited Commodity-IAF-With-Valid-Account",
+       "account":"consignee",
+        "movementType":"DTD",
+        "fromCountry":"united kingdom",
+        "fromCity":"LONDON, AL10 9TG",
+        "toAccount":"708698030",
+        "isValidAccountNumber": true,
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Palladium",
+		"commodityType":"Prohibited",
+        "cargoValue":"1000",
+        "cargoDetails" :
+       {
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",     
+			"email":"shallu.verma@publicissapient.com"
+        }
+
+    },
+    {
+       "mode":"air",
+       "case":"Prohibited Commodity-IAF-Without-Valid-Account",
+       "account":"consignee",
+        "movementType":"DTD",
+        "fromCountry":"united kingdom",
+        "fromCity":"LONDON, AL10 9TG",
+        "toAccount":"704084532",
+        "isValidAccountNumber": false,
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Palladium",
+		"commodityType":"Prohibited",
+        "cargoValue":"1000",
+        "cargoDetails" :
+       {
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+
+        }
+
+    },
+	{
+       "mode":"air",
+       "nonConfHeader":"Special Handling - Hazardous Goods",
+       "nonConfReason":"Hazardous Goods",
+       "case":"Hazardous Commodity-NAAF-With-Valid-Account",
+       "account":"both",
+        "movementType":"DTD",
+        "productType":"North American Air Freight",
+        "fromAccount":"709354989",
+        "isValidAccountNumber": true,
+        "toAccount":"704063288",
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Audio-Video Equipment",
+        "commodityType":"Hazardous",
+        "cargoValue":"1000",
+        "cargoDetails" :
+       {
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+
+        }
+
+    },
+    {
+       "mode":"air",
+       "nonConfHeader":"Special Handling - Hazardous Goods",
+       "nonConfReason":"Hazardous Goods",
+       "case":"Hazardous Commodity-NAAF-Without-Valid-Account",
+       "account":"both",
+        "movementType":"DTD",
+        "productType":"North American Air Freight",
+        "fromAccount":"704084532",
+        "isValidAccountNumber": false,
+        "toAccount":"704063288",
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Audio-Video Equipment",
+        "commodityType":"Hazardous",
+        "cargoValue":"1000",
+        "cargoDetails" :
+       {
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+
+        }
+
+    },
+    {
+       "mode":"air",
+       "nonConfHeader":"Special Handling - Hazardous Goods",
+       "nonConfReason":"Hazardous Goods",
+       "case":"Hazardous Commodity-IAF-With-Valid-Account",
+       "account":"consignee",
+        "movementType":"DTD",
+        "fromCountry":"united kingdom",
+        "fromCity":"LONDON, AL10 9TG",
+        "toAccount":"709354989",
+        "isValidAccountNumber": true,
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Audio-Video Equipment",
+		"commodityType":"Hazardous",
+        "cargoValue":"1000",
+        "cargoDetails" :
+       {
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        }
+
+    },
+    {
+       "mode":"air",
+       "nonConfHeader":"Special Handling - Hazardous Goods",
+       "nonConfReason":"Hazardous Goods",
+       "case":"Hazardous Commodity-IAF-Without-Valid-Account",
+       "account":"consignee",
+        "movementType":"DTD",
+        "fromCountry":"united kingdom",
+        "fromCity":"LONDON, AL10 9TG",
+        "toAccount":"704084532",
+        "isValidAccountNumber": false,
+        "incoterm":"collect",
+        "brokerage" : "no",
+        "insurance" : "yes",
+        "commodityDesc":"Audio-Video Equipment",
+		"commodityType":"Hazardous",
+        "cargoValue":"1000",
+        "cargoDetails" :
+       {
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        }
+
+    }
+    
+]

@@ -1,0 +1,237 @@
+[
+  {
+      "nonConfHeader":"Cargo Value Limit Exceeded",
+      "nonConfReason":"Excessive Cargo Value, Cargo Value Limit Exceeded",
+      "mode":"air",
+      "case" : "market",
+      "account":"none",
+     "movementType":"DTD",
+     "fromCountry":"united states of america",
+     "fromCity":"CHICAGO, IL 60005",
+      "toCountry":"united kingdom",
+     "toCity":"LONDON, AL10 9TG",
+       "incoterm":"collect",
+        "brokerage" : "yes",
+       "insurance" : "yes",
+       "commodityDesc":"Aluminum Boxes",
+       "cargoValue":"100000000",
+      "cargoDetails" :
+       {
+         
+           "quantity":"1",
+          "weightPerPiece":"10",
+          "length":"10",
+          "width":"10",
+          "height":"10"
+       },
+  "preferredCurrency":"USD",
+   "shipperCompanyName" : "test",
+   "shipperAddress" : "test",
+   "consigneeCompanyName" : "test",
+   "consigneeAddress" : "test"
+
+   },
+
+   {
+      "nonConfHeader":" Cargo Density Limit Exceeded ",
+      "nonConfReason":"Density",
+      "mode":"air",
+      "case" : "market",
+      "account":"none",
+     "movementType":"DTD",
+     "fromCountry":"united states of america",
+     "fromCity":"CHICAGO, IL 60005",
+      "toCountry":"united kingdom",
+     "toCity":"LONDON, AL10 9TG",
+       "incoterm":"collect",
+       "brokerage" : "yes",
+       "insurance" : "no",
+       "commodityDesc":"Aluminum Boxes",
+       "cargoValue":"1000", 
+       "cargoDetails" :
+       {
+           "quantity":"1",
+          "weightPerPiece":"950",
+          "length":"320",
+          "width":"280",
+          "height":"150"
+       },
+       "preferredCurrency":"USD",
+       "shipperCompanyName" : "test",
+       "shipperAddress" : "test",
+       "consigneeCompanyName" : "test",
+       "consigneeAddress" : "test"
+
+   },
+
+   {
+      "nonConfHeader":" Cargo Dimensions Over-Sized ",
+      "nonConfReason":"Excessive Volume, Over-sized Freight",
+      "mode":"air",
+      "case" : "market",
+      "account":"none",
+     "movementType":"DTD",
+     "fromCountry":"united states of america",
+     "fromCity":"CHICAGO, IL 60005",
+      "toCountry":"united kingdom",
+     "toCity":"LONDON, AL10 9TG",
+       "incoterm":"collect",
+       "brokerage" : "yes",
+       "insurance" : "yes",
+       "commodityDesc":"Aluminum Boxes",
+       "cargoValue":"1000",
+       "cargoDetails" :
+      {
+          "quantity":"10",
+         "weightPerPiece":"50",
+         "length":"300",
+         "width":"300",
+         "height":"300"
+      },
+      "preferredCurrency":"USD",
+      "shipperCompanyName" : "test",
+      "shipperAddress" : "test",
+      "consigneeCompanyName" : "test",
+      "consigneeAddress" : "test"
+
+   },
+
+   {
+      "nonConfHeader":"Cargo Dimensions Over-Sized",
+      "nonConfReason":"Over-sized Freight",
+      "mode":"air",
+      "case" : "market",
+      "account":"none",
+     "movementType":"DTD",
+     "fromCountry":"united states of america",
+     "fromCity":"CHICAGO, IL 60005",
+      "toCountry":"united kingdom",
+     "toCity":"LONDON, AL10 9TG",
+       "incoterm":"collect",
+       "brokerage" : "yes",
+       "insurance" : "yes",
+       "commodityDesc":"Aluminum Boxes",
+       "cargoValue":"1000",
+       "cargoDetails" :
+      {
+         
+          "quantity":"1",
+         "weightPerPiece":"20",
+         "length":"320",
+         "width":"11",
+         "height":"11"
+      },
+      "preferredCurrency":"USD",
+      "shipperCompanyName" : "test",
+      "shipperAddress" : "test",
+      "consigneeCompanyName" : "test",
+      "consigneeAddress" : "test"
+
+   },
+
+   {
+      "nonConfHeader":" Cargo Chargeable Weight Limit Exceeded ",
+      "nonConfReason":"Excessive Weight",
+      "mode":"air",
+      "case" : "market",
+      "account":"none",
+     "movementType":"DTD",
+     "fromCountry":"united states of america",
+     "fromCity":"CHICAGO, IL 60005",
+      "toCountry":"united kingdom",
+     "toCity":"LONDON, AL10 9TG",
+       "incoterm":"collect",
+       "brokerage" : "yes",
+       "insurance" : "yes",
+       "commodityDesc":"Aluminum Boxes",
+       "cargoValue":"1000",
+       "cargoDetails" :
+      {
+         
+          "quantity":"60",
+         "weightPerPiece":"200",
+         "length":"11",
+         "width":"11",
+         "height":"11"
+      },
+      "preferredCurrency":"USD",
+      "shipperCompanyName" : "test",
+      "shipperAddress" : "test",
+      "consigneeCompanyName" : "test",
+      "consigneeAddress" : "test"
+
+   },
+
+   {
+    "nonConfHeader":"Special Handling - Hazardous Goods",
+    "nonConfReason":"Hazardous Goods",
+    "mode":"air",
+    "case" : "Market",
+    "account":"none",
+   "movementType":"DTD",
+   "fromCountry":"united states of america",
+   "fromCity":"CHICAGO, IL 60005",
+    "toCountry":"united kingdom",
+   "toCity":"LONDON, AL10 9TG",
+     "incoterm":"collect",
+     "brokerage" : "yes",
+     "insurance" : "yes",
+     "commodityDesc":"Aluminum Boxes",
+     "cargoValue":"1000",
+     "cargoDetails" :
+    {
+       
+        "quantity":"60",
+       "weightPerPiece":"200",
+       "length":"11",
+       "width":"11",
+       "height":"11"
+    },
+    "preferredCurrency":"USD",
+    "shipperCompanyName" : "test",
+    "shipperAddress" : "test",
+    "consigneeCompanyName" : "test",
+    "consigneeAddress" : "test",
+    "unNumber" : "un1234",
+   "classDesc" : "explosives"
+
+
+ },
+
+ 
+ {
+    "nonConfHeader":"Temperature Control",
+    "nonConfReason":"Temperature Control",
+    "tempControlType":"Active",
+    "mode":"air",
+    "case" : "Market",
+    "account":"none",
+   "movementType":"DTD",
+   "fromCountry":"united states of america",
+   "fromCity":"CHICAGO, IL 60005",
+    "toCountry":"united kingdom",
+   "toCity":"LONDON, AL10 9TG",
+     "incoterm":"collect",
+     "brokerage" : "yes",
+     "insurance" : "yes",
+     "commodityDesc":"Aluminum Boxes",
+     "cargoValue":"1000",
+     "cargoDetails" :
+    {
+       
+        "quantity":"60",
+       "weightPerPiece":"200",
+       "length":"11",
+       "width":"11",
+       "height":"11"
+    },
+    "preferredCurrency":"USD",
+   "shipperCompanyName" : "test",
+    "shipperAddress" : "test",
+    "consigneeCompanyName" : "test",
+    "consigneeAddress" : "test"
+
+ }
+
+
+]

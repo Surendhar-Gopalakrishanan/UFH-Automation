@@ -1,0 +1,18 @@
+{
+  "quoteId": "Quote ID 230251438",
+  "origin": "25 ACCESS RD, WARWICK, RI 02886 US",
+  "destination": "CHARLOTTE CENTER, CHARLOTTE, NC, US",
+  "productType": "North American Air Freight",
+  "movementType": "Door-to-Airport",
+  "service": "Three Day Non-Guaranteed",
+  "transitTime": "3 Business Days",
+  "paymentTerms": "Collect",
+  "cargoValue": "ARS 1,000.00",
+  "shipperAccountNumber": "704084532",
+  "consigneeAccountNumber": "541779310",
+  "estChargeableWeight": "541779310",
+  "shipperCharges": "USD 0.00*",
+  "consigneeCharges": "USD 355.66*",
+  "totalEstimatedCharges": "USD 355.66*",
+  "shipmentNumber": "7110269914"
+}

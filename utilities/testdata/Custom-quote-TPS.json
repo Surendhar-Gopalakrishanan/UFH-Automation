@@ -1,0 +1,174 @@
+[{
+    "nonConfHeader":" Request Custom Quote ",
+    "nonConfReason":" Transportation Protective Service: CSS",
+    "IsTpsCssSupportedLocation": "yes",
+    "mode":"air",
+    "case" : "TPS-CSS",
+    "account":"none",
+   "movementType":"DTD",
+   "fromCountry":"united states of america",
+   "fromCity":"CHICAGO, IL 60005",
+    "toCountry":"united states of america",
+   "toCity":"ATLANTA, GA 30010",
+     "incoterm":"collect",
+     "brokerage" : "yes",
+     "insurance" : "yes",
+     "commodityDesc":"Art Books",
+     "cargoValue":"1000",
+     "cargoDetails" :
+    {
+       
+        "quantity":"60",
+       "weightPerPiece":"20",
+       "length":"11",
+       "width":"11",
+       "height":"11"
+    },
+    "preferredCurrency":"USD",
+    "shipperCompanyName" : "test",
+    "shipperAddress" : "test",
+    "consigneeCompanyName" : "test",
+    "consigneeAddress" : "test",
+    "unNumber" : "un1234",
+   "classDesc" : "explosives"
+ },
+ {
+    "nonConfHeader":" Request Custom Quote ",
+    "nonConfReason":" Transportation Protective Service: SSR",
+    "IsTpsCssSupportedLocation": "yes",
+    "mode":"air",
+    "case" : "TPS-SSR",
+    "account":"none",
+   "movementType":"DTD",
+   "fromCountry":"united states of america",
+   "fromCity":"CHICAGO, IL 60005",
+    "toCountry":"united states of america",
+   "toCity":"ATLANTA, GA 30010",
+     "incoterm":"collect",
+     "brokerage" : "yes",
+     "insurance" : "yes",
+     "commodityDesc":"Art Books",
+     "cargoValue":"1000",
+     "cargoDetails" :
+    {
+       
+        "quantity":"60",
+       "weightPerPiece":"20",
+       "length":"11",
+       "width":"11",
+       "height":"11"
+    },
+    "preferredCurrency":"USD",
+    "shipperCompanyName" : "test",
+    "shipperAddress" : "test",
+    "consigneeCompanyName" : "test",
+    "consigneeAddress" : "test",
+    "unNumber" : "un1234",
+   "classDesc" : "explosives"
+ },
+ {
+    "nonConfHeader":" Request Custom Quote ",
+    "nonConfReason":" Transportation Protective Service: SSR-S",
+    "IsTpsCssSupportedLocation": "yes",
+    "mode":"air",
+    "case" : "TPS-SSR-S",
+    "account":"none",
+   "movementType":"DTD",
+   "fromCountry":"united states of america",
+   "fromCity":"CHICAGO, IL 60005",
+    "toCountry":"united states of america",
+   "toCity":"ATLANTA, GA 30010",
+     "incoterm":"collect",
+     "brokerage" : "yes",
+     "insurance" : "yes",
+     "commodityDesc":"Art Books",
+     "cargoValue":"1000",
+     "cargoDetails" :
+    {
+       
+        "quantity":"60",
+       "weightPerPiece":"20",
+       "length":"11",
+       "width":"11",
+       "height":"11"
+    },
+    "preferredCurrency":"USD",
+    "shipperCompanyName" : "test",
+    "shipperAddress" : "test",
+    "consigneeCompanyName" : "test",
+    "consigneeAddress" : "test",
+    "unNumber" : "un1234",
+   "classDesc" : "explosives"
+ },
+   
+   {
+    "nonConfHeader":" Request Custom Quote ",
+    "nonConfReason":" Transportation Protective Service: CSS",
+    "IsTpsCssSupportedLocation": "no",
+    "mode":"air",
+    "case" : "TPS-CSS_Disabled",
+    "account":"none",
+   "movementType":"DTD",
+   "fromCountry":"united states of america",
+   "fromCity":"CHICAGO, IL 60005",
+    "toCountry":"canada",
+   "toCity":"TORONTO, ON L4K1V8",
+     "incoterm":"collect",
+     "brokerage" : "yes",
+     "insurance" : "yes",
+     "commodityDesc":"Art Books",
+     "cargoValue":"1000",
+     "cargoDetails" :
+    {
+       
+        "quantity":"60",
+       "weightPerPiece":"20",
+       "length":"11",
+       "width":"11",
+       "height":"11"
+    },
+    "preferredCurrency":"USD",
+    "shipperCompanyName" : "test",
+    "shipperAddress" : "test",
+    "consigneeCompanyName" : "test",
+    "consigneeAddress" : "test",
+    "unNumber" : "un1234",
+   "classDesc" : "explosives"
+ },
+ {
+    "nonConfHeader":" Request Custom Quote ",
+    "nonConfReason":" Transportation Protective Service: CSS",
+    "IsTpsCssSupportedLocation": "no",
+    "mode":"air",
+    "case" : "TPS_Temp_disabled",
+    "account":"none",
+   "movementType":"DTD",
+   "fromCountry":"united states of america",
+   "fromCity":"CHICAGO, IL 60005",
+    "toCountry":"canada",
+   "toCity":"TORONTO, ON L4K1V8",
+     "incoterm":"collect",
+     "brokerage" : "yes",
+     "insurance" : "yes",
+     "commodityDesc":"Art Books",
+     "cargoValue":"1000",
+     "cargoDetails" :
+    {
+       
+        "quantity":"60",
+       "weightPerPiece":"20",
+       "length":"11",
+       "width":"11",
+       "height":"11"
+    },
+    "preferredCurrency":"USD",
+    "shipperCompanyName" : "test",
+    "shipperAddress" : "test",
+    "consigneeCompanyName" : "test",
+    "consigneeAddress" : "test",
+    "unNumber" : "un1234",
+   "classDesc" : "explosives"
+ }
+
+
+]

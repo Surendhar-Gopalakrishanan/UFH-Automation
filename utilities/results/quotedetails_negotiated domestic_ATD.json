@@ -1,0 +1,18 @@
+{
+  "quoteId": "Quote ID 230251448",
+  "origin": "BOSTON (CHELSEA) CENTER, WARWICK, RI, US",
+  "destination": "10000 C TWIN LAKES PKWY, CHARLOTTE, NC 28269 US",
+  "productType": "North American Air Freight",
+  "movementType": "Airport-to-Door",
+  "service": "Three Day Non-Guaranteed",
+  "transitTime": "3 Business Days",
+  "paymentTerms": "Collect",
+  "cargoValue": "USD 1,000.00",
+  "shipperAccountNumber": "704084532",
+  "consigneeAccountNumber": "541779310",
+  "estChargeableWeight": "541779310",
+  "shipperCharges": "USD 0.00*",
+  "consigneeCharges": "USD 370.66*",
+  "totalEstimatedCharges": "USD 370.66*",
+  "shipmentNumber": "7110269925"
+}

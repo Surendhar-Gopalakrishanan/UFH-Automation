@@ -1,0 +1,56 @@
+[
+    {       
+         "cargoDetails" :
+         {
+            "nonConfReason":"Excessive Density",
+             "quantity":"1",
+            "weightPerPiece":"750",
+            "length":"305",
+            "width":"210",
+            "height":"150"
+         }
+        
+    },
+
+    {
+
+        "cargoDetails" :
+        {
+           "nonConfReason":"Excessive Volume",
+            "quantity":"10",
+           "weightPerPiece":"50",
+           "length":"300",
+           "width":"300",
+           "height":"300"
+        }
+    },
+
+    {
+
+        "cargoDetails" :
+        {
+           "nonConfReason":"Oversize Freight",
+            "quantity":"1",
+           "weightPerPiece":"20",
+           "length":"308",
+           "width":"11",
+           "height":"11"
+        }
+
+    },
+
+    {
+
+        "cargoDetails" :
+        {
+           "nonConfReason":"Excessive weight",
+            "quantity":"60",
+           "weightPerPiece":"200",
+           "length":"11",
+           "width":"11",
+           "height":"11"
+        }
+
+    }
+
+]
