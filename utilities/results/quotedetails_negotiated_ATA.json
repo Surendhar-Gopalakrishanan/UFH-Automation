@@ -1,0 +1,16 @@
+{
+  "quoteId": "Quote ID",
+  "origin": "BELFAST CENTER, LONDONDERRY, GB",
+  "destination": "CHARLOTTE CENTER, CHARLOTTE, NC, US",
+  "productType": "International Air Freight",
+  "movementType": "Airport-to-Airport",
+  "service": "UPS Air Freight Consolidated",
+  "transitTime": "7 Days",
+  "paymentTerms": "Collect : FCA",
+  "cargoValue": "USD 1,000.00",
+  "consigneeAccountNumber": "541779310",
+  "estChargeableWeight": "541779310",
+  "shipperCharges": "USD 00.00*",
+  "consigneeCharges": "USD 690.78*",
+  "totalEstimatedCharges": "USD 690.78*"
+}

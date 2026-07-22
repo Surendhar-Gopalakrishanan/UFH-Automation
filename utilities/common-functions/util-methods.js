@@ -1,11 +1,13 @@
 //const { Days } = require('../testdata/days');
-import days from '../testdata/days.js';
+import days from '../testdata/days';
 let newDay;
 class UtilMethods {
     constructor(page) {
         this.page = page;
         this.calendarButton = '//*[@aria-label="Choose Date"]'
+        
     }
+    
 
     async takeFullPageScreenshot(name) {
         try {
@@ -61,19 +63,20 @@ class UtilMethods {
     }
 
     async getDate(timezone) {
-        const currentDateStr = this.getCurrentDate(timezone);
+        const currentDateStr = await this.getCurrentDate(timezone);
         console.log(`Current date: ${currentDateStr}`);
         return currentDateStr;
     }
 
     async getDay(timezone) {
-        const currentDateStr = this.getCurrentDate(timezone);
+        const currentDateStr =await  this.getCurrentDate(timezone);
+        console.log(` current date is  ${currentDateStr}`)
         let currentDay = new Date(currentDateStr).getDay();
         console.log(`Current day (numeric): ${currentDay}`);
         return this.convertNumericDay(currentDay);
     }
 
-    convertNumericDay(currentDay) {
+    async convertNumericDay(currentDay) {
         let actualDay = days[currentDay];
         console.log(`Converted day: ${actualDay}`);
         return actualDay;
@@ -118,7 +121,7 @@ class UtilMethods {
         return { hours, minutes };
     }
     // function to add number of days in the date
-    async addDaysToDate(dateString, numberOfDays) {
+    /*async addDaysToDate(dateString, numberOfDays) {
         // Convert MM/DD/YYYY string to a Date object
         const [month, day, year] = dateString.split('/').map(Number);
         const date = new Date(year, month - 1, day); // month is 0-indexed in JS
@@ -132,7 +135,30 @@ class UtilMethods {
         const newYear = date.getFullYear();
 
         return `${newMonth}/${newDay}/${newYear}`;
-    }
+    }*/
+   async addDaysToDate(dateStr, daysToAdd) {
+  // Expecting format "mm/dd/yyyy"
+  const [month, day, year] = dateStr.split("/").map(Number);
+
+  // Create Date object (month is 0-based in JS)
+  const date = new Date(year, month - 1, day);
+
+  // Validate date
+  if (isNaN(date.getTime())) {
+    throw new Error("Invalid date format. Use mm/dd/yyyy");
+  }
+
+  // Add days
+  date.setDate(date.getDate() + daysToAdd);
+
+  // Format back to mm/dd/yyyy
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  const yyyy = date.getFullYear();
+
+  return `${mm}/${dd}/${yyyy}`;
+}
+
     // this function is used to calculate next saturday date
     async getSaturdayDate(timezone) {
         let today = await this.getDate(timezone);

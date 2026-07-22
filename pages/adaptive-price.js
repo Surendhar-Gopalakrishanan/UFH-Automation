@@ -9,7 +9,7 @@ import RateCard from './rate-cards';
 import QuoteDetails from './quote-details';
 const dbquery = require('../utilities/database/queries');
 
-const testDataQuote = JSON.parse(JSON.stringify(require('../utilities/testdata/adaptive-rates.json')));
+const testDataQuote = JSON.parse(JSON.stringify(require('../utilities/testdata/AdaptiveRates.json')));
 const adaptivePriceConfigDate = JSON.parse(JSON.stringify(require('../utilities/results/quotedetails_adaptiveRatesConfig.json')))
 //const quoteData = JSON.parse(JSON.stringify(require('../utilities/testdata/Dynamic-Rates-Quote-Form.json')));
 

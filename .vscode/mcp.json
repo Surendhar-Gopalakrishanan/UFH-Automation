@@ -1,26 +1,12 @@
 {
   "servers": {
-    "ado": {
-      "type": "stdio",
+    "playwright-test": {
       "command": "npx",
       "args": [
-        "-y",
-        "@azure-devops/mcp",
-        "UPSProd4",
-        "--authentication",
-        "interactive"
-      ]
-    },
-    "Figma": {
-      "type": "http",
-      "url": "https://mcp.figma.com/mcp"
-    },
-    "playwright": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "@playwright/mcp@latest"
-      ]
+        "@playwright/mcp"
+      ],
+      "type": "stdio"
     }
-  }
+  },
+  "inputs": []
 }

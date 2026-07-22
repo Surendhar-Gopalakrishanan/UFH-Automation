@@ -9,7 +9,7 @@ const ResiLift=require("../../pages/booking-resilift")
 const Broker=require("../../pages/booking-broker-information")
 const CustomQuote=require("../../pages/custom-quote-form")
 const CompletePricing=require("../../pages/complete-pricing")
-const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/testdata/Custom-quote-CommoditywithAccountNumber.spec.json')))
+const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/test-data/custom-quote-commodity-with-account-number.json')))
 
 
 test.describe('End to End Testing', function() {
@@ -21,7 +21,7 @@ test.describe('End to End Testing', function() {
             test(`Commodity ${data.productType}`, async ({context}) =>
                 {
                    const page = await context.newPage();
-                    const login=new LoginPage(page,"Sales")
+                    const login=new LoginPage(page,"Upser")
                     const quote=new QuotePage(page,data)
                     const rateCard=new RateCard(page,data)
                     const booking=new BookingPage(page,data)

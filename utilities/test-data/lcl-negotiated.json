@@ -1,0 +1,219 @@
+[
+  
+    {
+       "mode":"lcl",
+       "case":"negotiated",
+       "account":"thirdparty",
+        "movementType":"DTD",
+        "productType":"LCL",
+        "fromCountry":"united states of america",
+        "fromCity":"PHARR, TX 78577",
+         "toCountry":"India",
+        "toCity":"PUNE, MH 411018",
+        "incoterm":"thirdparty",
+        "accountTP":"001185917",
+        "brokerage" : "no",       "brokerageRemovedOnBooking":"yes",        "insurance" : "yes",
+        "commodityDesc":"Auto Accessories: Gauges",
+        "cargoValue":"1000",
+        "dimensions":"cargoDetails",
+        "firstTimeBroker" :"yes",
+    "brokerCompany" : "test",
+    "brokerEmail" : "shallu.verma@publicissapient.com",
+    "brokerCountryCode" : "+1 (US)",
+    "brokerPhone" : "1234567890",
+        "bookingStep1" :
+        {
+            "companyName":"shipper name",
+            "shipperAddress":"shipper address",
+            "resiAddress":"yes",
+            "loadingDock":"yes",
+            "contactName":"shipper",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com"
+        },
+        "bookingStep2" :
+        {
+            "companyName":"consignee name",
+            "consigneeAddress":"consginee address",
+            "resiAddress":"no",
+            "loadingDock":"no",
+            "contactName":"consignee",
+            "countryCode":"+1 (US)",
+            "phone":"1234567890",
+            "email":"shallu.verma@publicissapient.com",
+            
+            "companyNameTP":"thirdparty name",
+            "countryCodeTP":"+1 (US)",
+            "phoneTP":"1234567890",
+            "emailTP":"shallu.verma@publicissapient.com"
+
+
+        }
+
+    },
+
+    {
+        "mode":"lcl",
+        "case":"negotiated",
+        "account":"thirdparty",
+         "movementType":"DTA",
+         "productType":"LCL",
+         "fromCountry":"china mainland",
+        "fromCity":"FOSHAN, 528000",
+        "toCountry":"united states of america",
+        "toPort":"chicago",
+         "incoterm":"thirdparty",
+         "accountTP":"709205652",
+         "brokerage" : "no",
+         "insurance" : "yes",
+         "commodityDesc":"Antennas",
+         "cargoValue":"1000",
+         "dimensions":"cargoDetails",
+         "firstTimeBroker" :"yes",
+     "brokerCompany" : "test",
+     "brokerEmail" : "shallu.verma@publicissapient.com",
+     "brokerCountryCode" : "+1 (US)",
+     "brokerPhone" : "1234567890",
+         "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com",
+             
+            "companyNameTP":"thirdparty name",
+            "countryCodeTP":"+1 (US)",
+            "phoneTP":"1234567890",
+            "emailTP":"shallu.verma@publicissapient.com"
+
+ 
+         }
+ 
+     },
+     {
+        "mode":"lcl",
+        "case":"negotiated",
+        "account":"thirdparty",
+         "movementType":"ATD",
+         "productType":"LCL",
+        "fromCountry":"china mainland",
+        "fromPort":"GUANGZHOU",
+         "toCountry":"united states of america",
+        "toCity":"LOUISVILLE, KY 40219",
+         "incoterm":"thirdparty",
+         "accountTP":"709205652",
+         "brokerage" : "no",
+         "insurance" : "yes",
+         "commodityDesc":"Antennas",
+         "cargoValue":"1000",
+         "dimensions":"cargoDetails",
+         "firstTimeBroker" :"yes",
+     "brokerCompany" : "test",
+     "brokerEmail" : "shallu.verma@publicissapient.com",
+     "brokerCountryCode" : "+1 (US)",
+     "brokerPhone" : "1234567890",
+         "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com",
+
+             
+            "companyNameTP":"thirdparty name",
+            "countryCodeTP":"+1 (US)",
+            "phoneTP":"1234567890",
+            "emailTP":"shallu.verma@publicissapient.com"
+
+ 
+         }
+ 
+     },
+     {
+        "mode":"lcl",
+        "case":"negotiated",
+        "account":"thirdparty",
+        "productType":"LCL",
+        "movementType":"ATA",
+         "fromCountry":"china mainland",
+        "fromPort":"SHENZHEN",
+        "toCountry":"united states of america",
+        "toPort":"chicago",
+         "incoterm":"thirdparty",
+         "accountTP":"709085872",
+         "brokerage" : "no",
+         "insurance" : "yes",
+         "commodityDesc":"Fishing Equipment: Lures, Lines, Rods, and/or Nets",
+         "cargoValue":"1000",
+         "dimensions":"cargoDetails",
+         "firstTimeBroker" :"yes",
+     "brokerCompany" : "test",
+     "brokerEmail" : "shallu.verma@publicissapient.com",
+     "brokerCountryCode" : "+1 (US)",
+     "brokerPhone" : "1234567890",
+         "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"shallu.verma@publicissapient.com",
+
+             
+            "companyNameTP":"thirdparty name",
+            "countryCodeTP":"+1 (US)",
+            "phoneTP":"1234567890",
+            "emailTP":"shallu.verma@publicissapient.com"
+
+ 
+         }
+ 
+     }
+
+    
+]

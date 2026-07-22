@@ -1,0 +1,190 @@
+[
+    {
+        "mode":"air",
+        "case" : "market",
+        "productType":"International Air Freight",
+        "account":"none",
+       "movementType":"DTD",
+       "fromCountry":"India",
+       "fromCity":"GOA, GA 403004",
+        "toCountry":"united kingdom",
+       "toCity":"LONDON, AL10 9TG",
+         "incoterm":"Collect",
+         "brokerage" : "no",
+         "insurance" : "no",
+         "commodityDesc":"Aluminum Boxes",
+         "cargoValue":"1000",
+         "dimensions":"cargoDetails",
+         "firstTimeBroker" :"yes",
+     "brokerCompany" : "test",
+     "brokerEmail" : "amrita.jha@publicissapient.com",
+     "brokerCountryCode" : "+1 (US)",
+     "brokerPhone" : "1234567890",
+         "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+ 
+         }
+ 
+     },
+
+     {
+        "mode":"lcl",
+        "case" : "market",
+        "account":"none",
+        "movementType":"ATD",
+        "productType":"LCL",
+       "fromCountry":"united states of america",
+        "fromPort":"atlanta",
+         "toCountry":"china mainland",
+        "toCity":"SHANGHAI, 200000",
+         "incoterm":"collect",
+         "brokerage" : "yes",
+         "brokerageRemovedOnBooking":"yes",
+         "insurance" : "yes",
+         "commodityDesc":"Boxes or Cartons",
+         "cargoValue":"1000",
+         "dimensions":"cargoDetails",
+         "firstTimeBroker" :"yes",
+         "brokerCompany" : "test",
+         "brokerEmail" : "amrita.jha@publicissapient.com",
+         "brokerCountryCode" : "+1 (US)",
+         "brokerPhone" : "1234567890",
+        "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+ 
+    
+            }
+    },
+     {
+            "mode":"fcl",
+            "case" : "market",
+            "account":"none",
+            "productType":"FCL",
+            "movementType":"ATA",
+           "fromCountry":"china mainland",
+        "fromPort":"SHANGHAI",
+         "toCountry":"united states of america",
+        "toPort":"ATLANTA",
+             "incoterm":"collect",
+             "brokerage" : "yes",
+             "brokerageRemovedOnBooking":"yes",
+             "insurance" : "yes",
+             "commodityDesc":"Aluminum Boxes", 
+             "cargoValue":"1000",
+             "quantity":"2",
+             "containerSize":"20",
+             "firstTimeBroker" :"yes",
+             "brokerCompany" : "test",
+             "brokerEmail" : "amrita.jha@publicissapient.com",
+             "brokerCountryCode" : "+1 (US)",
+             "brokerPhone" : "1234567890",
+           "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+ 
+    
+            }
+        },
+        {
+        "mode":"air",
+        "case" : "market",
+        "account":"none",
+        "movementType":"DTA",
+        "productType":"North American Air Freight",
+        "fromCountry":"united states of america",
+        "fromCity":"CHICAGO, IL 60005",
+        "toCountry":"canada",
+        "toPort":"TORONTO",
+         "incoterm":"collect",
+         "brokerage" : "yes",
+         "insurance" : "NA",
+         "commodityDesc":"Aluminum Boxes",
+         "cargoValue":"1000",
+         "dimensions":"shipmentTotals",
+         "firstTimeBroker" :"yes",
+     "brokerCompany" : "test",
+     "brokerEmail" : "amrita.jha@publicissapient.com",
+     "brokerCountryCode" : "+1 (US)",
+     "brokerPhone" : "1234567890",
+         "bookingStep1" :
+         {
+             "companyName":"shipper name",
+             "shipperAddress":"shipper address",
+             "resiAddress":"yes",
+             "loadingDock":"yes",
+             "contactName":"shipper",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+         },
+         "bookingStep2" :
+         {
+             "companyName":"consignee name",
+             "consigneeAddress":"consginee address",
+             "resiAddress":"no",
+             "loadingDock":"no",
+             "contactName":"consignee",
+             "countryCode":"+1 (US)",
+             "phone":"1234567890",
+             "email":"amrita.jha@publicissapient.com"
+ 
+         }
+ 
+     }
+]

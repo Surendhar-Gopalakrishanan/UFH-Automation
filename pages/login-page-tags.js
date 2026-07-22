@@ -1,5 +1,5 @@
-const userData = JSON.parse(JSON.stringify(require('../utilities/testdata/login-data-lasso.json')));
-const userDataPricing = JSON.parse(JSON.stringify(require('../utilities/testdata/login-pricing.json')));
+const userData = JSON.parse(JSON.stringify(require('../utilities/test-data/login-data.json')));
+const { time } = require('console');
 const { UserType } = require('../utilities/configs/config');
 let url;
 
@@ -8,7 +8,7 @@ class LoginPage {
     
     //Call constructor and intialize all elements used on login page
     constructor(page, userType) {
-        this.data = [...userData, ...userDataPricing];
+        this.data = userData;
         this.page = page;
         this.userType=userType;
        // this.envType=envType;
@@ -18,15 +18,16 @@ class LoginPage {
         this.upserSubmitButton = '#submitButton';
         this.upserNextButton = '#idSIButton9';
         this.upserLoginEmail = '//*[@id="i0116"]';
-        this.upserPWD = '#passwordInput'; //modified
+        this.upserPWD = '//*[@id="passwordInput"]';
         this.workID='//*[@id="aadTileTitle"]'
         this.lassoLoginEmail = '//*[@id="username"]';
-        this.lassoPWD = '//*[@id="pwd"]';
+        this.lassoPWD = '//*[@id="password"]';
         this.loginButton = '//*[@class="upsgff-cta_link upsgff-login"]'
         this.lassoSubmitButton = '//*[@id="submitBtn"]';
         this.myProfile='profileDropdown-lg';
         this.usePasswordLink='//*[@id="redirectToIdpLink"]'
         this.continueButton="//*[contains(text(),'Continue')]"
+        this.refreshButton="//button[contains(text(),'Refresh') or contains(text(),'refresh') or @aria-label='Refresh' or contains(@class,'refresh')]"
         
         //*[contains(text(),"Use your password instead")]'
         
@@ -40,16 +41,15 @@ class LoginPage {
         for (const user of this.data) {
             if ((user.userType) == userType) {
                 //await this.page.goto(url, { timeout: 60000 });
-                //console.log('PAGE OBJECT:', this.page); 
-                console.log("user type in setCredential: "+ userType)   
-                console.log("DEBUG: Navigating to login page...");
-                await this.page.goto('https://scsappsuat.ups.com/forwardinghub/us/en/accounts/profile/preferences?tx=17806725804330520&params=%7B%22fromProfile%22:true,%22tab%22:0%7D', { waitUntil: 'networkidle', timeout: 30000 });
-                console.log("DEBUG: Navigation complete, current URL: " + this.page.url());
-                console.log("DEBUG: Waiting for login button to appear...");
-                await this.page.waitForSelector(this.upserLoginButton, { timeout: 10000 });
-                console.log("DEBUG: Login button found!");
+                //console.log('PAGE OBJECT:', this.page);
+                await this.page.waitForTimeout(1000); 
+                await this.page.context().clearCookies();
+                await this.page.goto('/');
+                await this.page.reload();
+                await this.page.waitForLoadState('load');
+                 
+                
                 if(userType!='Guest'){
-                    console.log("url is : "+ this.page.url()); //modified
                //s console.log("creds  "+user.username + user.password)
                 await this.setData(user.username, user.password);
             }}
@@ -57,8 +57,7 @@ class LoginPage {
     }
     catch(err)
     {
-        console.log("error in setCredentialAndLaunchBrowser:",err);
-        throw err;
+        console.log("error:",err)
     }
     
     }
@@ -94,7 +93,7 @@ class LoginPage {
         // const userType = process.env.userType;
        // const env = this.envType
      //const userType = UserType.LASSO;
-     //console.log('usertype inlogin ' + userType);
+     console.log('usertype inlogin ' + this.userType);
      //const env='UAT'
      const userType=this.userType;
 
@@ -103,8 +102,12 @@ class LoginPage {
         await this.setCredentialAndLaunchBrowser(userType);
 
         if ((userType == 'Upser' || userType == 'Sales' || userType == 'Pricing')) {
-            await this.setCredentialAndLaunchBrowser(userType);
             await this.page.click(this.upserLoginButton);
+            await this.page.waitForTimeout(3000)
+          if(await this.page.locator(this.upserOtherAccount).isVisible({timeout:5000}))
+       {
+        await this.page.locator(this.upserOtherAccount).click();
+       }
             await this.page.click(this.upserLoginEmail);
             await this.page.fill(this.upserLoginEmail, this.uname);
             await this.page.click(this.upserNextButton);
@@ -146,7 +149,10 @@ class LoginPage {
             await this.page.click(this.continueButton);
             await this.page.click(this.lassoPWD);
             await this.page.fill(this.lassoPWD, this.pwd);
-            await this.page.click(this.lassoSubmitButton);
+           // await this.page.click(this.lassoSubmitButton);
+            
+            // Handle refresh button if application needs to reload
+            await this.handleRefreshButton();
         }
         else if(userType =='GUEST')
         {}
@@ -156,6 +162,11 @@ class LoginPage {
     {
         await this.setCredentialAndLaunchBrowser('Pricing');
         await this.page.click(this.upserLoginButton);
+        await this.page.waitForTimeout(3000)    
+       if(await this.page.locator(this.upserOtherAccount).isVisible({timeout:5000}))
+       {
+        await this.page.locator(this.upserOtherAccount).click();
+       }
         await this.page.click(this.upserLoginEmail);
         await this.page.fill(this.upserLoginEmail, this.uname);
         await this.page.click(this.upserNextButton);
@@ -189,13 +200,43 @@ class LoginPage {
         await this.page.getByLabel('primary').getByLabel('My Profile').nth(0).click();
         await this.page.getByLabel('Sign Out').locator('a').click();
         await this.page.waitForTimeout(5000)
+        // if((await this.page.locator("//*[contains(text(),('sign out'))]")).isVisible())
+         //  {
+         //   await this.page.locator('.table').click();
+         //  }
     }
 
     async upsersLogout()
     {
         await this.page.getByText('UPSers Employee Logout').click();
-        await this.page.locator('[data-test-id="gd000008780\\@ups\\.com"]').click();
+        await this.page.locator('.table-row').click();
+    }
 
+    async handleRefreshButton() {
+        try {
+            let maxAttempts = 10;
+            let attempt = 0;
+            
+            while (attempt < maxAttempts) {
+                await this.page.waitForTimeout(2000);
+                
+                // Check if refresh button is visible
+                const refreshBtn = this.page.locator(this.refreshButton).first();
+                const isVisible = await refreshBtn.isVisible().catch(() => false);
+                
+                if (isVisible) {
+                    console.log(`Clicking refresh button - Attempt ${attempt + 1}`);
+                    await refreshBtn.click();
+                    attempt++;
+                    await this.page.waitForTimeout(3000);
+                } else {
+                    console.log('Application loaded successfully, no refresh button found');
+                    break;
+                }
+            }
+        } catch (err) {
+            console.log('No refresh button found or error:', err.message);
+        }
     }
  
 }

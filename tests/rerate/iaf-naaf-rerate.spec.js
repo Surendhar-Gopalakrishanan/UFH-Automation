@@ -8,9 +8,9 @@ const ResiLift=require("../../pages/booking-resilift")
 const Broker=require("../../pages/booking-broker-information")
 const CustomQuote=require("../../pages/custom-quote-form")
 const CompletePricing=require("../../pages/rerate-complete-pricing")
-const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/testdata/Custom-quote.json')))
-const testDataBooking = JSON.parse(JSON.stringify(require('../../utilities/testdata/Booking-form.json')))
-const NAAFData = JSON.parse(JSON.stringify(require('../../utilities/testdata/Rerate-NAAF-form.json')))
+const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/test-data/custom-quote.json')))
+const testDataBooking = JSON.parse(JSON.stringify(require('../../utilities/test-data/booking-form.json')))
+const NAAFData = JSON.parse(JSON.stringify(require('../../utilities/test-data/rerate-naaf-form.json')))
 
 test.describe('End to End Booking', function() {
 
@@ -27,7 +27,7 @@ test.describe('End to End Booking', function() {
                     // const testData = dataLoader.getData();
 
             
-                    const login=new LoginPage(page,'Lasso')
+                    const login=new LoginPage(page,'Sales')
                     const quote=new QuotePage(page,data)
                     const Reratequote=new QuotePage(page,NAAFData)
                     const rateCard=new RateCard(page,data)
@@ -43,13 +43,17 @@ test.describe('End to End Booking', function() {
                     await quote.requestCustomQuote();
                     await customQuote.fillCustomQuoteForm()
 
-                    await login.lassoLogout()
-                    await login.loginAsPricing()
+                   await login.upsersLogout()
+                   await page.pause();
+                   
+                   await login.login('Pricing');
+                   //await login.loginAsPricing()
                     await completePricing.editPricing()
                     await Reratequote.createRerateQuote();
                     await rateCard.selectReRateCard();
                     await completePricing.completeReRatePricing();
                     await login.upsersLogout()
+                    await page.pause();
                     await login.login();
                     await booking.searchAndBookQuoteOnActivityFeed();
                     await resilift.selectPickupResidential()

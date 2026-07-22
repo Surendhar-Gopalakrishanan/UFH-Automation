@@ -9,7 +9,7 @@ import DocumentArchival from '../../pages/document-archival';
 import QuoteDetails from '../../pages/quote-details';
 
 //const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/testdata/iaf-negotiated.json')));
-const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/testdata/test.json')));
+const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/test-data/test.json')));
 
 
 // This function will be called for each user in the runner

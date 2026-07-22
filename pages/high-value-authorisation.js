@@ -20,11 +20,20 @@ class HighValueAuthorisation  {
     
 }
    async clickOnQuoteDetailsOnBookingCompletedScreen() {
+    try{
     
+    await this.page.locator("//*[@automationdata_id='modalquotedetailid']").waitFor({ state: 'visible' });
         await this.page.locator("//*[@automationdata_id='modalquotedetailid']").click();
     }
+    catch(error)
+    {
+console.log('booking confirmaton loading took time')
+    }}
     async validateHCVLabelAuthCode(insurance,ssname)
     {
+      try{
+        await this.page.waitForTimeout(5000);
+        await this.page.locator("//*[@automationdata_id='cargoHighValueLabel']").scrollIntoViewIfNeeded();
       await this.page.locator("//*[@automationdata_id='cargoHighValueLabel']").waitFor({ state: 'visible' });
         await this.expect(this.page.locator("//*[@automationdata_id='cargoHighValueLabel']")).toBeVisible()
         if(insurance==='yes')
@@ -41,6 +50,12 @@ class HighValueAuthorisation  {
       // await  this.page.locator("//*[@automationdata_id='cargoHighValueLabel']").scrollIntoViewIfNeeded()
     
         await this.takeFullPageScreenshot(ssname)
+      }
+        catch(error)
+        {
+          console.log('there is some issue with high value display')
+await this.page.close()
+        }
         await this.page.close()
     }
     

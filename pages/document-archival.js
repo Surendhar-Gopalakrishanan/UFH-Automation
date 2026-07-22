@@ -1,4 +1,4 @@
-const readWriteFile=require("../utilities/configs/readwritejson")
+const readWriteFile=require("../utilities/configs/read-write-json")
 const { test, expect } = require('@playwright/test');
 
 class DocumentArchival
@@ -33,7 +33,7 @@ class DocumentArchival
         await this.page.locator(this.myProfilePage).click()
         await this.page.locator(this.documentArchival).click()
         await this.page.locator(this.searchShipmentNumber).fill('7110181507')
-        await this.page.getByRole('button', { name: 'Search' }).click()
+        await this.page.getByRole('button', { name: 'Search' }).first().click()
        
 
 

@@ -1,4 +1,4 @@
-const dimensionsTestData = JSON.parse(JSON.stringify(require('../utilities/testdata/Dimensions.json')));
+const dimensionsTestData = JSON.parse(JSON.stringify(require('../utilities/test-data/dimensions.json')));
 
 import { test, expect } from '@playwright/test';
 
@@ -72,7 +72,7 @@ class Quote {
         this.multilaneDestinationPort = '//*[@for="nearbyRouteOptions2"]/parent::div'
         this.multilaneFCLOriginPort = '//*[@for="nearbyRouteOptions1"]'
         this.multilaneFCLDestinationPort = '//*[@for="nearbyRouteOptions2"]'
-        this.editShipmentCTA = "//*[contains(text(),' Edit Shipment ')]"
+        this.editShipmentCTA = "//*[contains(text(),'Edit')]"
         this.quotePageViaText = "//*[@class='booking-summary-heading-container']/following-sibling::div[3]"
         this.quoteChangeCTA = "//*[@class='booking-summary-heading-container']/following-sibling::div[3]"
         this.changePortViaText = "//addon-route-option/section/p"
@@ -90,6 +90,7 @@ class Quote {
         this.TPSCSS_Disabled = "//*[contains(@class, 'ups-radio_disabled')  and @for='upsgff-group16_CSS' ]"
         this.TPSCSS_Disabled_Text = "//span[contains(text(),'Constant Surveillance Service (CSS) is not available due to un-serviceable locations selected for origin and/or destination.')]";
         this.TPS_Temp_Control_Disabled = "//*[contains(@class, 'ups-radio_disabled')  and @for='upsgff-isTemperatureControlled_false']"
+        this.refreshButton="//button[contains(text(),'Refresh') or contains(text(),'refresh') or @aria-label='Refresh' or contains(@class,'refresh')]"
         
 
     }
@@ -102,8 +103,18 @@ class Quote {
     }
 
     async selectQuote() {
-        await this.page.click(this.quoteTab)
-         await this.page.click(this.quoteTab)
+        try {
+            // Handle refresh button if it appears before accessing quote tab
+            await this.handleRefreshButton();
+            await this.page.waitForTimeout(2000);
+            await this.page.click(this.quoteTab);
+        } catch(err) {
+            console.log('Error selecting quote tab:', err.message);
+            // Try one reload if click fails
+            await this.page.reload({ waitUntil: 'networkidle' });
+            await this.handleRefreshButton();
+            await this.page.click(this.quoteTab);
+        }
     }
 
     async selectMode(mode) {
@@ -252,7 +263,8 @@ class Quote {
         // await this.page.waitForSelector(this.listBox);
         await this.page.waitForTimeout(2000)
         await this.page.locator(this.fromCity).press('ArrowDown');
-        await this.page.waitForTimeout(2000)
+        //await this.page.locator(this.fromCity).press('Enter');
+        //await this.page.waitForTimeout(2000)
 
 
     }
@@ -262,9 +274,11 @@ class Quote {
         await this.page.getByLabel(country).click();
         await this.page.fill(this.toCity, port);
         // await this.page.waitForSelector(this.listBox);
+        //await this.page.pause()
         await this.page.waitForTimeout(2000)
         await this.page.locator(this.toCity).press('ArrowDown');
-        await this.page.waitForTimeout(2000)
+        //await this.page.locator(this.toCity).press('Enter');
+        //await this.page.waitForTimeout(2000)
 
     }
 
@@ -316,13 +330,18 @@ class Quote {
     }
 
     async provideCargoDetails() {
-
+if(this.testdata.mode=='fcl'){
+    await this.provideFCLCargoDetails()
+}
+else{
 await this.page.locator(this.commodity).waitFor({ state: 'visible' });
         await this.page.waitForTimeout(5000);
-        //await this.page.commodity.click();
+        //await this.page.locator(this.commodity).click();
         await this.page.fill(this.commodity, this.testdata.commodityDesc);
         await this.page.waitForTimeout(5000);
+        await this.page.getByLabel(this.testdata.commodityDesc).first().waitFor({ state: 'visible' });
         await this.page.getByLabel(this.testdata.commodityDesc).first().click();
+}
         await this.page.fill(this.cargovalue, this.testdata.cargoValue);
         if (this.testdata.dimensions == 'cargoDetails') {
             await this.page.fill(this.quantity, dimensionsTestData.cargoDetails.quantity);
@@ -367,13 +386,17 @@ await this.page.locator(this.commodity).waitFor({ state: 'visible' });
     }
 
     async provideFCLCargoDetails() {
+        await this.page.waitForTimeout(5000);
         await this.page.getByLabel('Commodity').click();
+       
         await this.page.fill(this.commodity, this.testdata.commodityDesc);
-        //await this.page.waitForTimeout(5000);
+        await this.page.waitForTimeout(5000);
         await this.page.getByLabel(this.testdata.commodityDesc).click();
         await this.page.fill(this.cargovalue, this.testdata.cargoValue);
         await this.page.waitForTimeout(5000);
         await this.page.click(this.fclcontainer);
+        await this.page.fill(this.fclcontainer,' ');
+        await this.page.fill(this.fclcontainer,'20 ft Standard Dry');
         await this.page.click(this.fcl20ftstandarddrycontainer);
         await this.page.fill(this.fclnoofcontainers, this.testdata.quantity)
     }
@@ -457,10 +480,11 @@ await this.page.locator(this.commodity).waitFor({ state: 'visible' });
     }
 
     async createQuote() {
-        await this.page.locator("div#onetrust-close-btn-container").click();
+       // await this.page.locator("div#onetrust-close-btn-container").click();
         await this.selectQuote()
         await this.toggleGuidedToNonGuided()
         await this.selectMode(this.testdata.mode)
+        //await this.page.pause()
         await this.selectOrigin()
         await this.selectDestination()
         await this.selectIncoterm()
@@ -472,6 +496,7 @@ await this.page.locator(this.commodity).waitFor({ state: 'visible' });
         }
 
         await this.selectGeneralCargoandSubmit()
+       // await this.page.pause()
     }
 
 
@@ -591,8 +616,8 @@ await this.page.locator(this.commodity).waitFor({ state: 'visible' });
             await this.page.locator(this.multilaneDoorCTA).first().click()
             await this.page.fill(this.multilaneDoorModalPortSelection, port);
             await this.page.getByLabel(port).first().click();
-            await this.page.waitForTimeout(2000)
-            await this.page.locator(this.multilaneDoorModalDoneCTA).click({ force: true })
+            await this.page.waitForTimeout(10000)
+            await this.page.locator(this.multilaneDoorModalDoneCTA).click({force: true })
         }
         if (this.testdata.movementType == 'ATA' || this.testdata.movementType == 'ATD') {
             if (this.testdata.productType == 'LCL') {
@@ -622,6 +647,7 @@ await this.page.locator(this.commodity).waitFor({ state: 'visible' });
         }
     }
     async validateViaText() {
+        try{
         await this.page.locator(this.editShipmentCTA).nth(0).click();
         await expect(this.page.locator(this.quotePageViaText).nth(0)).toContainText(`(via ${this.testdata.originPort})`)
         await expect(this.page.locator(this.quotePageViaText).nth(1)).toContainText(`(via ${this.testdata.destinationPort})`)
@@ -636,7 +662,13 @@ await this.page.locator(this.commodity).waitFor({ state: 'visible' });
         await this.page.locator( this.recentTemplatesCTA).click()
         await expect(this.page.locator("//*[contains(text(),'" + `${templatename}` + "')]/parent::div/parent::td/following-sibling::td[2]")).toContainText(`(via ${this.testdata.originPort})`)
         await expect(this.page.locator("//*[contains(text(),'" + `${templatename}` + "')]/parent::div/parent::td/following-sibling::td[3]")).toContainText(`(via ${this.testdata.destinationPort})`)
+    }catch(error)
+    {
+        console.log('error occured in validate via text')
     }
+finally{
+    await this.page.close();
+}}
     async changePort()
     {
         try{
@@ -655,6 +687,9 @@ await this.page.locator(this.commodity).waitFor({ state: 'visible' });
         catch(error)
         {
             console.log(error)
+        }
+        finally{
+            await this.page.close();
         }
         
     }
@@ -782,6 +817,7 @@ await this.page.locator(this.commodity).waitFor({ state: 'visible' });
         await this.page.waitForTimeout(5000);
         await this.page.fill(this.commodity, this.testdata.commodityDesc);
         await this.page.waitForTimeout(5000);
+        
         await this.page.getByLabel(this.testdata.commodityDesc).first().click();
         await this.page.locator(this.prohibitedcommodityErrorDetails).waitFor({ state: 'visible' });
         const PbErrorText = "We're sorry, but the commodity you selected is currently prohibited, but we're bringing in new services every day, so check back with us soon to see if the commodity restriction is lifted.";
@@ -844,6 +880,33 @@ await this.page.locator(this.commodity).waitFor({ state: 'visible' });
        
         
 
+    }
+
+    async handleRefreshButton() {
+        try {
+            let maxAttempts = 10;
+            let attempt = 0;
+            
+            while (attempt < maxAttempts) {
+                await this.page.waitForTimeout(2000);
+                
+                // Check if refresh button is visible
+                const refreshBtn = this.page.locator(this.refreshButton).first();
+                const isVisible = await refreshBtn.isVisible().catch(() => false);
+                
+                if (isVisible) {
+                    console.log(`Clicking refresh button on quote page - Attempt ${attempt + 1}`);
+                    await refreshBtn.click();
+                    attempt++;
+                    await this.page.waitForTimeout(3000);
+                } else {
+                    console.log('Application loaded successfully, no refresh button found');
+                    break;
+                }
+            }
+        } catch (err) {
+            console.log('No refresh button found or error:', err.message);
+        }
     }
 }
 

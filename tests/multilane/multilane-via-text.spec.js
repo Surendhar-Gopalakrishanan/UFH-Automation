@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { rawListeners } from 'process';
 const LoginPage = require("../../pages/login-page-tags")
 const QuotePage = require("../../pages/quote-form")
-const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/testdata/VIA-multilane.json')))
+const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/test-data/via-multilane.json')))
 // This function will be called for each user in the runner
 //async function runTests(user) {
 
@@ -18,26 +18,38 @@ const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/testdat
   // Loop through all cases in testDataQuote
   testDataQuote.forEach((data) => {
     //test(`VIA multilane quote ${data.productType} ${data.movementType} ${data.case} for ${user.username}`, async ({ page }) => {
-    test(`VIA multilane quote ${data.productType} ${data.movementType} ${data.case} `, async ({ page }) => {
+    test(`VIA multilane quote ${data.productType} ${data.movementType} ${data.case} `, async ({ context }) => {
       //console.log("Running test case:", data.case, "for user:", user.username);
-      const login = new LoginPage(page,"Pricing");
+      await context.clearCookies();
+      const page = await context.newPage();
+      const login = new LoginPage(page,"Sales");
       const quote = new QuotePage(page, data);
       await login.login();
       await quote.createMultilaneQuote();
       await quote.validateViaText();
+      await page.close();
     });
-   test(`Change Via codes quote ${data.productType} ${data.movementType} ${data.case} `, async ({ page }) => {
+   test(`Change Via codes quote ${data.productType} ${data.movementType} ${data.case} `, async ({ context }) => {
      //  test(`Change Via codes quote ${data.productType} ${data.movementType} ${data.case} for ${user.username}`, async ({ page }) => {
       //console.log("Running test case:", data.case, "for user:", user.username);
-      const login = new LoginPage(page, "Pricing");
+      await context.clearCookies();
+      const page = await context.newPage();
+      const login = new LoginPage(page, "Sales");
       const quote = new QuotePage(page, data);
       //const validate= new validation(page);
       await login.login();
       await quote.createMultilaneQuote();
       await quote.changePort();
+      await page.close();
     });
   }
   );
+   test.afterEach(async ({ page }) => {
+//await page.close();
+    // Clear cookies after each test to ensure a clean state
+    await page.context().clearCookies();
+    await page.waitForTimeout(2000);
+  });
 
 });}
 //}

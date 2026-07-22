@@ -8,7 +8,7 @@ const ResiLift=require("../../pages/booking-resilift")
 const Broker=require("../../pages/booking-broker-information")
 const CustomQuote=require("../../pages/custom-quote-form")
 const CompletePricing=require("../../pages/complete-pricing")
-const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/testdata/Custom-quote-TPS.json')))
+const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/test-data/Custom-quote-TPS.json')))
 
 
 test.describe('Custom Quote Cases', function() {

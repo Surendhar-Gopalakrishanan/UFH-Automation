@@ -1,8 +1,8 @@
 const { log } = require('../utilities/configs/logger');
 const fs = require('fs');
 const path = require('path');
-const readWriteFile=require("../utilities/configs/readwritejson")
-const dimensionsTestData = JSON.parse(JSON.stringify(require('../utilities/testdata/Dimensions.json')));
+const readWriteFile=require("../utilities/configs/read-write-json")
+const dimensionsTestData = JSON.parse(JSON.stringify(require('../utilities/test-data/dimensions.json')));
 const { test, expect } = require('@playwright/test');
 
 class QuoteDetails
@@ -295,7 +295,10 @@ class QuoteDetails
         await this.openQuoteModalInfoIcon()
         await this.page.screenshot({ path: 'quoetdetails.png' })
          console.log("data : "+ (await this.page.locator(this.from).first().textContent()).replace(/,/g, '')+"-----"+ RegExp(data.origin.replace(/,/g, ''), 'i'))
-        await expect((await this.page.locator(this.from).first().textContent()).replace(/,/g, '')).toMatch(new RegExp(data.origin.replace(/,/g, ''), 'i'));
+        await expect((await this.page.locator(this.from).first().textContent()).replace(/,/g, '')).toMatch(new RegExp(
+            data.origin.replace(/,/g, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+            'i'
+        ));
         await expect(
         (await this.page.locator(this.to).first().textContent()).replace(/,/g, '')
         ).toMatch(
@@ -338,7 +341,11 @@ class QuoteDetails
         await this.openQuoteModalInfoIcon()
         await this.page.screenshot({ path: 'quoetdetails.png' })
          console.log("data : "+ (await this.page.locator(this.from).first().textContent()).replace(/,/g, '')+"-----"+ RegExp(data.origin.replace(/,/g, ''), 'i'))
-        await expect((await this.page.locator(this.from).first().textContent()).replace(/,/g, '')).toMatch(new RegExp(data.origin.replace(/,/g, ''), 'i'));
+        await expect((await this.page.locator(this.from).first().textContent()).replace(/,/g, '')).toMatch(
+        new RegExp(
+            data.origin.replace(/,/g, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+            'i'
+        ));
         await expect(
         (await this.page.locator(this.to).first().textContent()).replace(/,/g, '')
         ).toMatch(

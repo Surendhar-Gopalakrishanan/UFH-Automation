@@ -113,6 +113,10 @@ test.only('Search Quote ID: Preferred LCL', async({page})=>{
   console.log(serviceLevel);
   
   expect(page.locator("//p[text()='Preferred LCL']").first()).toContainText("Preferred LCL");
+
+  
+  
+
 })
 
 

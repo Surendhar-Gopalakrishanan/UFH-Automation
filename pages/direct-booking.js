@@ -10,7 +10,7 @@ class DirectBooking {
         // this.destinationAccount="(//ups-gff-linked-account-selector/div/p-autocomplete/div/input)[2]"
         this.payorAccountCTAId = "//*[@automationdata_id='payorAccountId']"
         //select nth(0)
-        this.payorAccountSuggestion = "//li/span/b[contains(text(),'704084532')]"
+        //this.payorAccountSuggestion = "//li/span/b[contains(text(),'711400382')]"
         this.payorAccountDataFill = '//*[@automationdata_id="payorAccountId"]/div/input'
         //this.destinationAccount="//*[@id='sourceDestination']/div[2]/div[2]/ups-gff-source-type-selection/div/div/upsgff-source-account-selection/div[1]/div/ups-gff-linked-account-selector/div/p-autocomplete/div/input"
         this.prepaid = "//*[@automationdata_id='prepaidtermid']"
@@ -78,10 +78,11 @@ class DirectBooking {
         this.continueRouteCTA = '//span[contains(text(),"Continue" )]'
         this.continueAddInfoCTA = '//span[contains(text(),"Continue" )]'
         this.serviceLevel = '//*[@automationdata_id="servicelevelid"]'
-        this.importBrokerage = '//*[@for="import"]'
+        //this.importBrokerage = '//*[@for="import"]'
         //select nth(0) 
+       this.importBrokerage = '//*[@automationdata_id="brokeryesid"]'
         this.firsTimeBrokerage = '//*[@automationdata_id="borker0id"]'
-        //use nth(0)
+        //use nth(0) automationdata_id="borker0id"
         this.skeletonLoader = '.skelton-loader-container'
         this.approveChargesCheckBox = '//*[@automationdata_id="approvechargescheckid"]'
         this.submitRequestPickupCTA = '//span[contains(text(),"Submit Pickup Request")]'
@@ -100,8 +101,9 @@ class DirectBooking {
     async clickOnPayorAccount() {
         await this.page.locator(this.payorAccountCTAId).click()
         await this.page.locator(this.payorAccountDataFill).fill(this.testdata.fromAccount)
-        await this.page.locator(this.payorAccountSuggestion).nth(0).click()
-     await this.page.locator("//*[contains(text(),(' Payment Terms '))]").click()
+        await this.page.locator( "//li/span/b[contains(text(),'"+this.testdata.fromAccount+"')]").nth(0).click()
+        //await this.page.locator(this.payorAccountSuggestion).nth(0).click()
+     await this.page.locator("//*[contains(text(),('Payment Terms'))]").click()
        await this.page.waitForTimeout(10000);
         await this.page.locator(this.accountScreenContinueCTA).click()
         //Because of country is not getting populated issue
@@ -121,7 +123,16 @@ class DirectBooking {
         }
 
     }
-
+     async selectCargoReady()
+    
+{
+    
+    await this.page.locator('//*[@automationdata_id="cargoReadyDateId"]').click()
+}
+async cargoDeliveryDate()
+{
+    await this.page.locator('//*[@automationdata_id="deliveryWindowId"]').click()
+}
     async selectPickupLoadingdock() {
       
         if (this.testdata.movementType == 'DTD' || this.testdata.movementType == 'DTA') {
@@ -291,21 +302,30 @@ referenceArray.forEach(refLabel => {
             
 
 }
-await this.page.getByLabel(this.testdata.serviceLevel).click();
+//await this.page.getByLabel(this.testdata.serviceLevel).nth(0).click();
 }
 
     async selectServiceLevelAddInfo() {
-        await this.page.locator(this.serviceLevel).click()
-        await this.page.getByLabel(this.testdata.serviceLevel).click();
+        
+        
+const items = this.page.locator('#serviceLevel_list p-dropdownitem li');
+const count = await items.count();
+for (let i = 0; i < count; i++) {
+const item = items.nth(i);
+const label = (await item.getAttribute('aria-label')) ?? (await item.textContent());
+if (label && label.trim() === this.testdata.serviceLevel) { await item.click(); break; }
+}
+        
     }
     async selectBrokerageAddInfo() {
         if (this.testdata.type == 'NAAF') {
-           
+            await this.page.locator(this.importBrokerage).click({force:true});
+            await this.page.locator(this.firsTimeBrokerage).nth(0).click({force:true});
         }
         else{
             
             await this.page.locator(this.importBrokerage).click({force:true});
-            await this.page.locator(this.firsTimeBrokerage).nth(0).click();
+            await this.page.locator(this.firsTimeBrokerage).nth(0).click({force:true});
         }
         }
 
@@ -385,24 +405,24 @@ await this.page.getByLabel(this.testdata.serviceLevel).click();
         await this.clickOnPayorAccount();
         await this.page.waitForTimeout(10000);
         await this.waitForValue();
-        await this.selectOriginDestinationTime();
-        await this.selectPickupResidential();
+       await this.selectCargoReady();        await this.selectPickupResidential();
         await this.selectPickupLoadingdock();
         await this.fillRouteScreenShipperInfo();
         await this.fillRouteDeliveryInformation();
         await this.selectDeliveryLoadingdock();
+        await this.cargoDeliveryDate();
         await this.selectDeliveryResidential();
         await this.fillRouteDeliveryContactInformation();
         await this.clickOnRouteContinue();
         await this.validateServiceLevelDropdownOptions();
-        //await this.selectServiceLevelAddInfo();
+        await this.selectServiceLevelAddInfo();
         await this.selectBrokerageAddInfo();
         await this.provideCargoDetailsAddInfo();
         await this.selectGeneralCargoandSubmitAddInfo();
         await this.validateSkeletonLoaderReview();
         await this.selectCheckBoxAndSubmitRequestPickUpCTAReview();
         await this.saveShipmentNumberAndQuoteIDBookingConfirmation();
-
+await this.page.close();
 
 
     }

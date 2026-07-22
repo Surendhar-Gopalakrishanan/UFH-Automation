@@ -1,0 +1,43 @@
+My application is a logistics application which has quote and booking facility as well as tracking those shipments.
+There are 2 types of quotes- conformalRats upfront) and non conformal(create a custom quote then pricing will analyse and share to the original quote creator for booking)
+Type of rates- Published(for guest user) market and negotiated rates(account number should be used in creating quote for this)
+ Cargo can be sent from origin to destination using via air and ocean modes.
+ Air has 2 bifurcations- IAF, international air freight and NAAF north american air frieght which has US to US , US to CA and vice versa shipments.
+ Ocean has 2 categories LCL(low container load) and FCL(full container load).
+ Application has 4 types of users-
+ Customers (Lasso)
+ Sales( who create quotes on behalf of users and work in parent and child account system)
+ Pricing- SME for custom quotes abnd they can complete pricing using their expertise on each charge
+ Upser- similar to sales user
+ Account- 9 digit number provided to the user which gives user certain previliges , like negotitaed rates etc.
+ Flow of the application is-
+ 1) Login to UFH application- Via login cta(for lasso) and upser login for(sales, pricing and upser)
+ 2) Land on dashboard- it has tile structure, each tile gives a summary like total saved quotes, booked quote and it is different for sales and pricing user
+ 3) Click on quote tab
+ 4) Select all modes(both air and lcl rates would be fetched), air(for iaf, naaf) and ocean lcl and ocean fcl
+ 5) Select origin/destination- You can select manually by searching country code and state or you can use address saved by user or user can select an account
+ 6) Also in origin destination you can select Airport(air) or port(ocean) or door pcikup and drop off. so we have in total 4 combinations- DTD,ATD,ATA,DTA, in case of ocean - PTP,PTD,DTP,PTP
+ 7) Now payment terms- 
+ Prepaid, collect or third party and each payment term has certain incoterms
+ 8) commodity details-
+ first give commodity value
+ Cargo value( in case of NAAF this field is not mandatory)
+cargo currency
+ 9) cargo details- in two ways- cargo details( give qty, weight, length width hieght dimensions) another way is shipment total( give total qty, wt and volume)
+ On dimensions we have threshold limits which decides conformal rates will be displayed or non conformal rates
+ 10) Special consideration-- specify if your commodity is hazardous, temperature control and others
+ 11) submit the quote
+ 
+ 12) now user lands on rate card screen which has below sections
+ For conformal quotes-
+ a) Add ons section-- Import export brokerage and insurance
+ b) filter- price filter, transit filter
+ c) estimated landed cost cta
+ d) quotes with request booking, save , save and share and download cta and quote details cta in dropdown
+ 
+ 13) user can request booking and can go to booking steps
+ booking step 1- fill pickup(Door) or drop off(port/airport) case or it could be prefilled if account is used, loading dock and residential address radio buttons and brokerage info( if selected on ratecard or not view is different)
+ 
+ booking step 2- same info for consignee
+ booking step 3- charge summary
+ and finally user can booked

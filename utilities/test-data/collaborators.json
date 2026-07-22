@@ -1,0 +1,19 @@
+{
+  "owner":
+  {
+    "userType": "Upser",
+    "email": "shalluverma@ups.com"
+  },
+  "collaborator1": {
+    "userType": "Sales",
+    "email": "amritajha@ups.com",
+    "name":"amrita",
+    "permissions":"Full"
+  },
+  "collaborator2": {
+    "userType": "Pricing",
+    "email": "vjauhri@ups.com",
+    "name":"vivek",
+    "permissions":"full"
+  }
+}

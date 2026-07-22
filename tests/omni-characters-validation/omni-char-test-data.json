@@ -1,0 +1,236 @@
+[
+  {
+    "testCase": "Latin-Extended-Characters",
+    "characterType": "Latin Extended-A",
+    "testFields": [
+      {
+        "name": "Company Name Field",
+        "selector": "#companyName",
+        "testValue": "Société Européenne ĀāĂăĄąĆćĈĉ"
+      },
+      {
+        "name": "Address Field",
+        "selector": "input[name*='address']",
+        "testValue": "Rue de l'Église ĒēĔĕĖėĘęĚě"
+      },
+      {
+        "name": "Contact Name",
+        "selector": "input[name*='contact']",
+        "testValue": "François Müller ŁłŃńŅņŇň"
+      }
+    ],
+    "expectedBehavior": {
+      "Latin Extended": "accept",
+      "Greek": "accept",
+      "Cyrillic": "accept"
+    },
+    "credentials": {
+      "username": "cw000005361@ups.com",
+      "password": "Manifest@2026"
+    }
+  },
+  {
+    "testCase": "Asian-Characters-Validation",
+    "characterType": "CJK (Chinese, Japanese, Korean)",
+    "testFields": [
+      {
+        "name": "Company Name Field",
+        "selector": "#companyName",
+        "testValue": "中国公司名称测试"
+      },
+      {
+        "name": "Address Field",
+        "selector": "input[name*='address']",
+        "testValue": "東京都新宿区西新宿２丁目"
+      },
+      {
+        "name": "Contact Name",
+        "selector": "input[name*='contact']",
+        "testValue": "김철수 한글이름테스트"
+      }
+    ],
+    "expectedBehavior": {
+      "Chinese (CJK)": "accept",
+      "Japanese": "accept",
+      "Korean": "accept"
+    },
+    "credentials": {
+      "username": "cw000005361@ups.com",
+      "password": "Manifest@2026"
+    }
+  },
+  {
+    "testCase": "Cyrillic-Arabic-Validation",
+    "characterType": "Cyrillic and Arabic",
+    "testFields": [
+      {
+        "name": "Company Name Field",
+        "selector": "#companyName",
+        "testValue": "Компания Тест ООО"
+      },
+      {
+        "name": "Address Field",
+        "selector": "input[name*='address']",
+        "testValue": "شارع الملك فهد الرياض"
+      },
+      {
+        "name": "Contact Name",
+        "selector": "input[name*='contact']",
+        "testValue": "محمد أحمد Иванов"
+      }
+    ],
+    "expectedBehavior": {
+      "Cyrillic": "accept",
+      "Arabic": "accept",
+      "Hebrew": "accept"
+    },
+    "credentials": {
+      "username": "cw000005361@ups.com",
+      "password": "Manifest@2026"
+    }
+  },
+  {
+    "testCase": "Emoji-Special-Symbols",
+    "characterType": "Emoji and Special Symbols",
+    "testFields": [
+      {
+        "name": "Comments Field",
+        "selector": "textarea[name*='comment']",
+        "testValue": "Special delivery 📦🚚 Priority shipping ⭐✨"
+      },
+      {
+        "name": "Reference Field",
+        "selector": "input[name*='reference']",
+        "testValue": "REF-2024-🔢-001"
+      },
+      {
+        "name": "Notes Field",
+        "selector": "textarea[name*='notes']",
+        "testValue": "Handle with care ⚠️ Fragile 💎"
+      }
+    ],
+    "expectedBehavior": {
+      "Emoji": "warn",
+      "Special Symbols": "accept",
+      "Currency": "accept"
+    },
+    "credentials": {
+      "username": "cw000005361@ups.com",
+      "password": "Manifest@2026"
+    }
+  },
+  {
+    "testCase": "Mixed-Multi-Lingual",
+    "characterType": "Mixed Languages",
+    "testFields": [
+      {
+        "name": "Company Name Field",
+        "selector": "#companyName",
+        "testValue": "Global Corp 全球公司 العالمية Глобальная"
+      },
+      {
+        "name": "Address Field",
+        "selector": "input[name*='address']",
+        "testValue": "123 Main St 主要街道 الشارع Главная улица"
+      },
+      {
+        "name": "Contact Name",
+        "selector": "input[name*='contact']",
+        "testValue": "John Smith 张伟 محمد Иван"
+      }
+    ],
+    "expectedBehavior": {
+      "Mixed": "accept"
+    },
+    "credentials": {
+      "username": "cw000005361@ups.com",
+      "password": "Manifest@2026"
+    }
+  },
+  {
+    "testCase": "Diacritics-Accents-Validation",
+    "characterType": "Diacritics and Accents",
+    "testFields": [
+      {
+        "name": "Company Name Field",
+        "selector": "#companyName",
+        "testValue": "Société Française Zürich España Moskva"
+      },
+      {
+        "name": "Address Field",
+        "selector": "input[name*='address']",
+        "testValue": "Ålesund Øresund Čeština Łódź"
+      },
+      {
+        "name": "Contact Name",
+        "selector": "input[name*='contact']",
+        "testValue": "José García François Müller Søren Ødegård"
+      }
+    ],
+    "expectedBehavior": {
+      "Diacritics": "accept",
+      "Latin Extended": "accept"
+    },
+    "credentials": {
+      "username": "cw000005361@ups.com",
+      "password": "Manifest@2026"
+    }
+  },
+  {
+    "testCase": "Currency-Mathematical-Symbols",
+    "characterType": "Currency and Math Symbols",
+    "testFields": [
+      {
+        "name": "Amount Field",
+        "selector": "input[name*='amount']",
+        "testValue": "€1,234.56 £987.65 ¥10,000 ₹50,000"
+      },
+      {
+        "name": "Reference Field",
+        "selector": "input[name*='reference']",
+        "testValue": "Invoice#2024±100 ≈€5000 ≤$10000"
+      },
+      {
+        "name": "Notes Field",
+        "selector": "textarea[name*='notes']",
+        "testValue": "Price range: €100-€500 ≤ £450 ≈ ¥65000"
+      }
+    ],
+    "expectedBehavior": {
+      "Currency Symbols": "accept",
+      "Mathematical Symbols": "accept"
+    },
+    "credentials": {
+      "username": "cw000005361@ups.com",
+      "password": "Manifest@2026"
+    }
+  },
+  {
+    "testCase": "Boundary-Edge-Cases",
+    "characterType": "Edge Cases",
+    "testFields": [
+      {
+        "name": "Single Character",
+        "selector": "input[type='text']",
+        "testValue": "中"
+      },
+      {
+        "name": "Very Long Text",
+        "selector": "input[type='text']",
+        "testValue": "中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符中文字符"
+      },
+      {
+        "name": "Mixed RTL-LTR",
+        "selector": "input[type='text']",
+        "testValue": "English النص العربي English עברית"
+      }
+    ],
+    "expectedBehavior": {
+      "Edge Cases": "accept"
+    },
+    "credentials": {
+      "username": "cw000005361@ups.com",
+      "password": "Manifest@2026"
+    }
+  }
+]

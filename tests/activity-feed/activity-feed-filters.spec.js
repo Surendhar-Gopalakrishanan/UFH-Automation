@@ -38,7 +38,7 @@ test('Filter By AIR Mode',async({page})=>{
 
 })
 
-test.skip('Filter By OCEAN FCL Mode',async({page})=>{
+test('Filter By OCEAN FCL Mode',async({page})=>{
 
   //Locators
   const login = new LoginPage(page,'Upser');
@@ -73,7 +73,7 @@ test.skip('Filter By OCEAN FCL Mode',async({page})=>{
 
 })
 
-test.skip('Filter By OCEAN LCL Mode',async({page})=>{
+test('Filter By OCEAN LCL Mode',async({page})=>{
 
   //Locators
   const login = new LoginPage(page,'Upser');

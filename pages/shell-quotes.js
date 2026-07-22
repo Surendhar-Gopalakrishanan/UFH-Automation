@@ -1,201 +1,179 @@
 
 class ShellQuotes {
-    constructor(page, expect,data) {
-        this.page=page;
-        this.expect= expect;
-        this.data=data;
-        this.listOfRateCards = '//app-horizontal-rate-card'
-           this.marketRateText = ".fs-12.mt-2.mt-lg-1.text-grey.fw-500.ng-star-inserted";
-    }
-    async verifyShellQuotes() {
-   await this.page.waitForTimeout(10000);
-    await this.page.locator("//*[contains(text(),'Crunching')]").nth(1).waitFor({state:'hidden',timeout:50000})
-    //Get list of all rate cards
-    const listOfRateCards1 = await this.page.locator(this.listOfRateCards)
-    const listOfRateCards = await listOfRateCards1.all()
-    console.log(listOfRateCards.length)
-    //Iterate thorugh each rate card
-    //for (var i = 1; i <= listOfRateCards.length; i++) {
-      for (var i = 1; i <= 1; i++) {
-      // Validate if it is a conformal market quote
-      const isRateTypeMarket = await this.page.locator('//app-horizontal-rate-card[' + i + ']/div/div[2]/div/div/p[contains(text(),"Market")]').nth(0).isVisible()
-      if (isRateTypeMarket) {
-        //Save all buttons label in an array
-        const listOfButtonsInEachCard1 = this.page.locator('//app-horizontal-rate-card[' + i + ']/div/div[2]/div[2]/div/div')
-        const listOfButtonsInEachCard = await listOfButtonsInEachCard1.all()
-        console.log(listOfButtonsInEachCard)
-        for (var j = 0; j < listOfButtonsInEachCard.length; j++) {
-          if (listOfButtonsInEachCard.length == 0) {
 
-          }
-          else {
+  constructor(page, expect, data) {
+    this.page = page;
+    this.expect = expect;
+    this.data = data;
+    this.listOfRateCards = '//upsgff-rate-card'
+    this.incompletePricingLabel = '//div[1]//div//span[@automationdata_id="txt-incomplete-pricing-id"]'
+    this.marketRateText = ".fs-12.mt-2.mt-lg-1.text-grey.fw-500.ng-star-inserted";
+    this.resultsLabel = '//*[@automationdata_id="txt-results-id"]'
+    this.priceOnrateCard = '//div//div//span[@aria-label="Current price"]'
+    this.editPricingRate = '#rate3'
+    this.postPricingAmount = '.total-price span'
+    this.displayePriceAsFilter = '//*[@automationdata_id="placeholder-display-id"]'
+    this.shipmentTotalFilter = '//*[@automationdata_id="placeholder-display-id"]//li[@aria-label="Shipment Total"]'
+    this.portOfLoadError = '.error-message'
+    this.conformalCardFoundIndex = 0;
+    this.Price = 5000;
+    this.originalPrice = 0;
+    this.finalAmount = 0;
+  }
 
-            const buttonlabel = await listOfButtonsInEachCard[j].all()
-            const label = []
-            for (var k = 0; k < buttonlabel.length; k++) {
+  async verifyShellQuotes() {
+    // wait for results to be displayed
+    await this.waitForResults();
+    await this.setDisplayePriceAsFilter();
+    // select shell quotes for conformal or non conformal rate card based on test data - shellQuoteFlow parameter
+    await this.verifyMarketRateLabel();
+    // complete pricing flow by editing amount
+    await this.completePricingFlow();
+    // verify that custom rate label is displayed and amount is updated correctly
+    await this.verifyCustomRateLabelAndAmount();
+  }
+  // select shipment total from display price as filter so that amount can be compared correctly
+  async setDisplayePriceAsFilter() {
+    await this.page.locator(this.displayePriceAsFilter).click();
+    await this.page.locator(this.shipmentTotalFilter).click();
+  }
+  async verifyMarketRateLabel() {
+    const cards = await this.page.locator(this.listOfRateCards).all()
+    console.log('Total rate cards: ' + cards.length)
 
-              const test = await buttonlabel[k].innerText()
-              console.log(test)
-              label[k] = test
-              console.log('button label is ' + test)
-            }
-            //valdate that array includes Book CTA
-            if (label.includes('Book')) {
-              console.log('It contains Book CTA')
-              // click on edit pricing
-              // for(var l=0; l<buttonlabel.length;l++)
-              //  {
-            }
-            // const ctaName =await buttonlabel[l].innerText()
-            for (var l = 0; l < buttonlabel.length; l++) {
+    // iterate all cards and look for a conformal rate (shows an amount)
+    for (let card of cards) {
+      if (this.data.shellQuoteFlow === 'Conformal Rate') {
+        if (await card.locator('//div//div[@data-rate-type="Market Rate"]').isVisible()) {
+          this.conformalCardFoundIndex = cards.indexOf(card);
+          this.originalPrice = await card.locator(this.priceOnrateCard).innerText();
+          console.log(`Conformal rate card found and original price is ${this.originalPrice}`);
+          //save all buttons for this rate card
+          const buttons = card.locator('//div//div[4]//div[@class="rate-card__actions ng-star-inserted"]//button')
+          const buttonCount = await buttons.count();
+          for (let i = 0; i < buttonCount; i++) {
+            console.log('Button found: ' + await buttons.nth(i).innerText());
 
-              const ctaName = await buttonlabel[l].innerText()
-              if (ctaName.includes('Edit Pricing')) {
-
-
-                const editPricingCTA = await this.page.locator('//app-horizontal-rate-card[' + i + ']/div/div[2]/div[2]/div/div/div[2]').nth(0)
-                await editPricingCTA.click()
-
-                
-                await this.page.waitForTimeout(5000)
-                await this.page.locator('//*[@id="portOfLoad"]').fill('Atlanta');
-                await this.page.getByLabel('Atlanta').first().click();
-                await this.page.getByRole('button', { name: 'Continue' }).click();
-                await this.page.waitForTimeout(5000)
-                await this.page.getByRole('button', { name: 'Continue' }).click();
-                await this.page.waitForTimeout(5000)
-                await this.page.getByRole('button', { name: 'Continue' }).click();
-                await this.page.waitForTimeout(5000)
-                await this.page.getByRole('button', { name: 'Confirm' }).click();
-              }
-            }
-
+            await buttons.nth(i).click();
+            break;
           }
         }
-
-
-        const listOfButtonsInEachCard2 = this.page.locator('//app-horizontal-rate-card[' + i + ']/div/div[2]/div[2]')
-        const listOfButtonsInEachCardAfterPricing = await listOfButtonsInEachCard2.all()
-        console.log(listOfButtonsInEachCardAfterPricing)
-        for (var j = 0; j < listOfButtonsInEachCardAfterPricing.length; j++) {
-          if (listOfButtonsInEachCardAfterPricing.length == 0) {
-
-          }
-          else {
-
-            const buttonlabel = await listOfButtonsInEachCardAfterPricing[j].all()
-            const label = []
-            for (var k = 0; k < buttonlabel.length; k++) {
-
-              const test = await buttonlabel[k].innerText()
-              console.log(test)
-              label[k] = test
-              console.log('button label is ' + buttonlabel[0])
-            }
-            //valdate that array includes Book CTA
-            if (label.includes('Book')) {
-              console.log('It contains Book CTA After completing pricing')
-
-
-            }
-          }
-        }
-        //validate custom rate label
-        const customRateLabel = await this.page.locator('//app-horizontal-rate-card[' + i + ']/div/div[2]/div/div/p[3]').nth(0).innerText()
-        console.log("Label after completing pricing" + customRateLabel)
-        //await this.expect( this.page.locator('//app-horizontal-rate-card['+i+']/div/div[2]/div/div/p[3]')).toContainText('Custom Rate')
 
       }
-
-
-
-
+      // Clicking on edit price of incomplete pricing rate card
       else {
-        const listOfButtonsInEachCard1 = this.page.locator('//app-horizontal-rate-card[' + i + ']/div/div[2]/div[2]')
-        const listOfButtonsInEachCard = await listOfButtonsInEachCard1.all()
-        console.log(listOfButtonsInEachCard)
-        for (var j = 0; j < 1; j++) {
-          if (listOfButtonsInEachCard.length == 0) {
+        if (await card.locator(this.incompletePricingLabel).isVisible()) {
+          this.conformalCardFoundIndex = cards.indexOf(card);
+          console.log('Non Conformal rate card found');
+          //save all buttons for this rate card
+          const buttons = card.locator('//div//div[4]//div[@class="rate-card__actions ng-star-inserted"]//button')
+          const buttonCount = await buttons.count();
+          for (let i = 0; i < buttonCount; i++) {
+            console.log('Button found: ' + await buttons.nth(i).innerText());
 
-          }
-          else {
-
-            const buttonlabel = await listOfButtonsInEachCard[j].all()
-            const label = []
-            for (var k = 0; k < buttonlabel.length; k++) {
-
-              const test = await buttonlabel[k].innerText()
-              console.log(test)
-              label[k] = test
-              console.log('button label is ' + buttonlabel[0])
-            }
-            //valdate that array includes Book CTA
-            if (label.includes('Book')) {
-              console.log('It contains Book CTA')
-              // click on edit pricing
-
-            }
-            else {
-              console.log("it is incompltete pricing case")
-              for (var l = 0; l < buttonlabel.length; l++) {
-
-                const ctaName = await buttonlabel[l].innerText()
-                if (ctaName.includes('Edit Pricing')) {
-                  await buttonlabel[l].click()
-                  //await this.page.pause()
-                  await this.page.waitForTimeout(10000)
-                  await this.page.getByRole('button', { name: 'Continue' }).click();
-                  await this.page.waitForTimeout(10000)
-                  await this.page.getByRole('button', { name: 'Continue' }).click();
-                  await this.page.waitForTimeout(10000)
-                  await this.page.getByRole('button', { name: 'Continue' }).click();
-                  await this.page.waitForTimeout(10000)
-                  await this.page.getByRole('button', { name: 'Confirm' }).click();
-                }
-
-              }
-            }
-
+            await buttons.nth(i).click();
+            break;
           }
         }
-        // agian validate that book cta is available after complete pricing or not
-        const listOfButtonsInEachCard2 = this.page.locator('//app-horizontal-rate-card[' + i + ']/div/div[2]/div[2]')
-        const listOfButtonsInEachCardAfterPricing = await listOfButtonsInEachCard2.all()
-        console.log(listOfButtonsInEachCardAfterPricing)
-        for (var j = 0; j < listOfButtonsInEachCardAfterPricing.length; j++) {
-          if (listOfButtonsInEachCardAfterPricing.length == 0) {
+        break;
+      }
+      break;
+    }
+  }
+// verify that custom rate label is displayed and amount is updated correctly
+  async verifyCustomRateLabelAndAmount() {
+    await this.waitForResults();
+    const cards = await this.page.locator(this.listOfRateCards).all()
+    console.log('Total rate cards: ' + cards.length)
 
+    // iterate all cards and capture final amount displayed on the custom rate card
+    for (let card of cards) {
+      // Navigate to the card that we had edited earlier
+      if (cards.indexOf(card) === this.conformalCardFoundIndex) {
+        if (await card.locator('//div//div[@data-rate-type="Custom Rate"]').isVisible()) {
+          console.log('Custom Rate label is displayed');
+          // save the final amount displayed on the custom rate card
+          this.finalAmount = await card.locator(this.priceOnrateCard).innerText();
+          console.log(`Final amount after custom rate is applied: ${this.finalAmount}`);
+          if (this.data.shellQuoteFlow === 'Conformal Rate') {
+            this.expect(this.finalAmount).not.toBe(this.originalPrice);
+            await this.comparePriceAfterEditAndFinalPrice();
+          //  await this.compareOriginalAndPostEditPrice();
           }
           else {
-
-            const buttonlabel = await listOfButtonsInEachCardAfterPricing[j].all()
-            const label = []
-            for (var k = 0; k < buttonlabel.length; k++) {
-
-              const test = await buttonlabel[k].innerText()
-              console.log(test)
-              label[k] = test
-              console.log('button label is ' + buttonlabel[0])
-            }
-            //valdate that array includes Book CTA
-            if (label.includes('Book')) {
-              console.log('It contains Book CTA After completing pricing')
-
-
+            await this.comparePriceAfterEditAndFinalPrice();
+          }
+          //save all buttons for this rate card and verify Edit Price is disabled
+          const buttons = card.locator('//div//div[4]//div[@class="rate-card__actions ng-star-inserted"]//button')
+          const buttonCount = await buttons.count();
+          for (let i = 0; i < buttonCount; i++) {
+            const buttonName = await buttons.nth(i).innerText()
+            console.log('Button found: ' + buttonName);
+            if (buttonName === 'Edit Price') {
+              await this.expect(buttons.nth(i)).toBeDisabled();
+              break;
             }
           }
+          break;
         }
-        //validate custom rate label
-        const customRateLabel = await this.page.locator('//app-horizontal-rate-card[' + i + ']/div/div[2]/div/div/p[3]').nth(0).innerText()
-        console.log("Label after completing priicng" + customRateLabel)
-        //await this.expect( this.page.locator('//app-horizontal-rate-card['+i+']/div/div[2]/div/div/p[3]')).toContainText('Custom Rate')
-
-
-
 
       }
     }
-   
+    // scroll back to top so that upsers logout is visible
+    await this.page.mouse.wheel(0, -10_000);
+  }
+  async waitForResults() {
+    await this.page.waitForSelector(this.resultsLabel, { state: 'visible' });
+    await this.page.locator('.rate-card__header').first().waitFor({ state: 'attached' });
+
+  }
+  async completePricingFlow() {
+    await this.page.waitForTimeout(5000)
+    // Edit amount of any 1 charge from the charges available
+    await this.page.locator(this.editPricingRate).nth(0).fill(this.Price.toString());
+    // In case port of load and port of discharge is missing then add those details
+    await this.page.locator('//*[@id="portOfLoad"]').fill('Atlanta');
+    await this.page.getByLabel('Atlanta').first().click();
+    if (await this.page.locator(this.portOfLoadError).isVisible()) {
+      await this.page.locator('//*[@id="portOfLoad"]')
+      await this.page.getByLabel('Atlanta').first().click();
+    }
+    // capture final amount after edit
+    this.postPricingAmount = await this.page.locator(this.postPricingAmount).nth(1).innerText();
+    console.log(`Post pricing amount is ${this.postPricingAmount}`);
+    // go thorugh all the pricing steps
+    await this.page.getByRole('button', { name: 'Continue' }).click();
+    await this.page.waitForTimeout(5000)
+    await this.page.getByRole('button', { name: 'Continue' }).click();
+    await this.page.waitForTimeout(5000)
+    await this.page.getByRole('button', { name: 'Continue' }).click();
+    await this.page.waitForTimeout(5000)
+    await this.page.getByRole('button', { name: 'Confirm' }).click();
+  }
+  // verify that final price matches post edit price
+  async comparePriceAfterEditAndFinalPrice() {
+
+    let finalPriceValue = this.finalAmount.split(' ')
+    let finalPriceVal = finalPriceValue[1].replace(',', '');
+    let postPricingAmountValue = this.postPricingAmount.split(' ')
+    let postPricingAmountVal = postPricingAmountValue[1].replace(',', '');
+    finalPriceVal = parseFloat(finalPriceVal);
+    postPricingAmountVal = parseFloat(postPricingAmountVal);
+
+    this.expect(finalPriceVal).toBe(postPricingAmountVal);
+
+  }
+  // verify that original price is less than post edit price
+  async compareOriginalAndPostEditPrice() {
+    let originalPriceValue = this.originalPrice.split(' ')
+    let originalPriceVal = originalPriceValue[1].replace(',', '');
+    let postPricingAmountValue = this.postPricingAmount.split(' ')
+    let postPricingAmountVal = postPricingAmountValue[1].replace(',', '');
+    originalPriceValue = parseFloat(originalPriceVal);
+    postPricingAmountValue = parseFloat(postPricingAmountVal);
+    console.log(`Original price value: ${originalPriceVal}`);
+    console.log(`Post pricing amount value: ${postPricingAmountVal}`);
+    this.expect(originalPriceVal < postPricingAmountVal).toBeTruthy();
   }
 }
 module.exports = ShellQuotes;

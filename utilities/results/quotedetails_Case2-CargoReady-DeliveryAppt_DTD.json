@@ -1,0 +1,15 @@
+{
+  "quoteId": "Quote ID",
+  "origin": "CHICAGO, IL 60005, US",
+  "destination": "TORONTO, ON L4K1V8, CA",
+  "productType": "North American Air Freight",
+  "movementType": "Door-to-Door",
+  "service": "Three Day Non-Guaranteed",
+  "transitTime": "3 Business Days",
+  "paymentTerms": "Collect",
+  "cargoValue": "USD 1,000.00",
+  "shipperCharges": "USD 0.00*",
+  "consigneeCharges": "USD 7,485.38*",
+  "totalEstimatedCharges": "USD 7,485.38*",
+  "shipmentNumber": "7110353316"
+}

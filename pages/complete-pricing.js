@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { test, expect } = require('@playwright/test');
-const readWriteFile=require("../utilities/configs/readwritejson")
+const readWriteFile=require("../utilities/configs/read-write-json")
 const details=require("../pages/quote-details")
 
 class CompletePricing

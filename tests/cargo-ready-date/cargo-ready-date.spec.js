@@ -24,6 +24,7 @@ testDataQuote.forEach((data) => {
 
 
     await login.login();
+
     await quote.createQuote();
     await rateCard.selectRateCard();
     await cargo.verifyCargoReadyDate();

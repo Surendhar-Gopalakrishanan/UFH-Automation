@@ -66,7 +66,7 @@ test('account linking', async ({ page }) => {
  await page.waitForTimeout(20000);
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByText('Fox Lair Blvd').click();
-  await page.getByRole('button', { name: ' Close' }).click();
+  //await page.getByRole('button', { name: ' Close' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByText('Fisherville').click();
   await page.getByRole('button', { name: 'Continue' }).click();

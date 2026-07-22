@@ -23,24 +23,32 @@ module.exports = defineConfig({
 
   timeout: 300 * 1000,
   expect: {
-  
-    timeout: 10000
+    timeout: 15000  // Increased for better reliability
   },
  // testDir: './e2e',
   /* Run tests in files in parallel */
-  fullyParallel: false,
+  fullyParallel: false,  // Changed for better debugging with MCP
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 2 : 1,  // Added retry for local runs
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 4 : 1,  // Single worker for debugging
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [
+    ['html'],
+    ['line'],
+    ['junit', { outputFile: 'test-results/results.xml' }]
+  ],
 
   //testMatch: '**/*.spec.js',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  use: { ...devices['Desktop Chrome'], channel:'msedge',
+  use: {
+    //...devices['Desktop Chrome'], channel: 'chrome',
+    channel:'chrome',
+    //uncomment trace: 'on-first-retry', if you need trace gif as well
+    trace: 'on',
+    video: 'off',
     //deviceScaleFactor: 2,
     //viewport:null,
     // launchOptions: {
@@ -94,8 +102,9 @@ module.exports = defineConfig({
     //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
     // },
     {
-    name: 'msedge',
-    
+    name: 'chrome',
+  
+     
     },
   ],
 

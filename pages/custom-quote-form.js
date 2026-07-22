@@ -2,7 +2,7 @@ import { rawListeners } from 'process';
 import { test, expect } from '@playwright/test';
 const fs = require('fs');
 const path = require('path');
-const readWriteFile=require("../utilities/configs/readwritejson");
+const readWriteFile=require("../utilities/configs/read-write-json");
 const quoteForm=require("../pages/quote-form")
 
 class CustomQuote
@@ -54,8 +54,8 @@ class CustomQuote
         await this.page.waitForSelector(this.lblManualQuoteHeading)
         console.log("header " + this.page.locator(this.lblManualQuoteHeading).innerText())
 
-        await expect(this.page.locator(this.lblManualQuoteHeading)).toContainText(new RegExp(this.testdata.nonConfHeader,'i'));
-        await expect(this.page.locator(this.lblNonConformalReason)).toContainText(new RegExp(this.testdata.nonConfReason,'i'));
+        await expect(this.page.locator(this.lblManualQuoteHeading)).toContainText(new RegExp(this.testdata.nonConfHeader.trim(),'i'));
+        await expect(this.page.locator(this.lblNonConformalReason)).toContainText(new RegExp(this.testdata.nonConfReason.trim(),'i'));
 
     }
 

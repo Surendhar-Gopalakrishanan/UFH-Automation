@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { test, expect } = require('@playwright/test');
-const readWriteFile=require("../utilities/configs/readwritejson")
+const readWriteFile=require("../utilities/configs/read-write-json")
 const details=require("../pages/quote-details")
 
 class CompleteReratePricing
@@ -70,7 +70,8 @@ console.log(customQuoteId)
 
         const jsonHandler= new readWriteFile()
 
-        const fileName ="quotedetails_custom-quote_"+`${this.testdata.nonConfReason}`;
+       // const fileName ="quotedetails_custom-quote_"+`${this.testdata.nonConfReason}`;
+        const fileName ="custom-quote_"+`${this.testdata.case}_${this.testdata.movementType}`;
         //const filePath=await jsonHandler.getFileName(fileName)
         const value=await jsonHandler.readJSONFile(fileName)
      
@@ -376,7 +377,7 @@ console.log(customQuoteId)
         await this.page.getByPlaceholder('Enter Confirmation ID').click();
         await this.page.getByPlaceholder('Enter Confirmation ID').fill(`${customQuoteId}`);
         await this.page.getByPlaceholder('Enter Confirmation ID').click();
-        await this.page.getByLabel('Search').click();
+        await this.page.getByLabel('Search').nth(0).click();
         await this.page.waitForTimeout(3000)
         await this.page.getByRole('button', { name: 'Assign to Self ' }).click();
         await this.page.waitForTimeout(5000)

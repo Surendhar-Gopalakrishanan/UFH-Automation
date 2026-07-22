@@ -4,13 +4,13 @@ test('help me decide', async ({ page }) => {
   await page.goto('https://scsappsuat.ups.com/');
   await page.goto('https://scsappsuat.ups.com/forwardinghub/us/en/');
   await page.goto('https://scsappsuat.ups.com/forwardinghub/us/en/quotes/ngflow');
-  await page.getByRole('link', { name: 'Login' }).click();
-  await page.getByLabel('Email or Username').click();
-  await page.getByLabel('Email or Username').fill('amritajha');
-  await page.getByRole('button', { name: 'Continue ' }).click();
-  await page.getByLabel('Password', { exact: true }).click();
-  await page.getByLabel('Password', { exact: true }).fill('Helloamrita@123');
-  await page.getByRole('button', { name: 'Log In ' }).click();
+  //await page.getByRole('link', { name: 'Login' }).click();
+  //await page.getByLabel('Email or Username').click();
+  //await page.getByLabel('Email or Username').fill('amritajha');
+  //await page.getByRole('button', { name: 'Continue ' }).click();
+  //await page.getByLabel('Password', { exact: true }).click();
+  //await page.getByLabel('Password', { exact: true }).fill('Helloamrita@123');
+  //await page.getByRole('button', { name: 'Log In ' }).click();
   await page.waitForTimeout(3000)
   await page.getByLabel('My Profile').click();
   await page.getByLabel('My Preferences').locator('a').click();

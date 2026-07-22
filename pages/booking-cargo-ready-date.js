@@ -10,7 +10,7 @@ class CargoReadyDate {
     this.selectDate = "//*[@id='pn_id_46_panel']/div/div/div[2]/table/tbody/*/*/span"
     this.earliestPickupTime = "//*[@automationdata_id='pickupTimeOptionEarliestId']"
     this.latestPickupTime = "//*[@automationdata_id='pickupTimeOptionLatestId']"
-    let tzName, actualCurrentDay, actualCurrentDate, isweekday, displayedDate, selectedSaturdayDate;
+    this.tzName, this.actualCurrentDay, this.actualCurrentDate, this.isweekday, this.displayedDate,this.tzAPIResponse, this.selectedSaturdayDate,this.latestDisplayTime, this.earliestDisplayTime;
 
 
 
@@ -53,16 +53,16 @@ try{
   async getEarliestDisplayTime() {
     try {
       await this.page.waitForTimeout(10000)
-      let earliestDisplayTime = await this.page.locator(this.earliestPickupTime).innerText()
-      console.log(` earliest displyed time is ${earliestDisplayTime}`)
+      this.earliestDisplayTime = await this.page.locator(this.earliestPickupTime).innerText()
+      console.log(` earliest displyed time is ${this.earliestDisplayTime}`)
 
     } catch (error) { console.log(error) }
   }
   // get latest time displayed on UI
   async getLatestDisplayTime() {
     try {
-      let latestDisplayTime = await this.page.locator(this.latestPickupTime).innerText()
-      console.log(` earliest displyed time is ${latestDisplayTime}`)
+      this.latestDisplayTime = await this.page.locator(this.latestPickupTime).innerText()
+      console.log(` earliest displyed time is ${this.latestDisplayTime}`)
     } catch (error) { console.log(error) }
 
   }
@@ -70,11 +70,12 @@ try{
   async getTimeZoneResponse() {
     try {
       //{let tzAPIResponse= await this.UtilMethods.waitForUrlsOnPageLoad(['/timezone','/GetServiceCenterLastPickupTime']);
-      let tzAPIResponse = await this.UtilMethods.getResponseOnlyUrl('/timezone');
-      console.log(` tz response is : ${tzAPIResponse}`)
-      let TZResponseJson = JSON.parse(tzAPIResponse);
+      this.tzAPIResponse = await this.UtilMethods.getResponseOnlyUrl('/timezone');
+      console.log(` tz response is : ${this.tzAPIResponse}`)
+      let TZResponseJson = JSON.parse(this.tzAPIResponse);
       this.tzName = await TZResponseJson.response.timeZoneId;
       console.log(` value of timezone name is ${this.tzName}`)
+   
       //for(const res of tzAPIResponse)
       //{
 
@@ -87,6 +88,7 @@ try{
   async getServiceCenterLastPickupResponse() {
     try {
       let serviceCenterAPIResponse = await this.UtilMethods.getResponseOnlyUrls('/timezone','/GetServiceCenterPickupTimeForPorts');
+     
       console.log(`servicecenter api result ${serviceCenterAPIResponse}`)
       
     } catch (error) { console.log(error) }
@@ -102,7 +104,7 @@ try{
   async getCurrentDayTZ() {
     try {
       this.actualCurrentDay = await this.UtilMethods.getDay(this.tzName);
-      console.log(`time zone name is: ${this.tzName} and ${this.actualCurrentDay}`)
+      console.log(`time zone name is in getCurrenctDay: ${this.tzName} and ${this.actualCurrentDay}`)
     } catch (error) { console.log(error) }
   }
   // classify day in to weekday and weekend

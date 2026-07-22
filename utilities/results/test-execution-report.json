@@ -1,0 +1,57 @@
+[
+  {
+    "testCase": "Case12-PA-DW-ShowShipper-HideConsignee",
+    "shipmentNumber": "711035357T",
+    "step1": "Pickup Appointment",
+    "step2": "Delivery Window",
+    "hideShipper": "No",
+    "hideConsignee": "Yes",
+    "pickupNotes": "Pickup test A",
+    "deliveryNotes": "N/A",
+    "status": "Passed"
+  },
+  {
+    "testCase": "Case13-PA-DA-HideShipper-ShowConsignee",
+    "shipmentNumber": "7110353580",
+    "step1": "Pickup Appointment",
+    "step2": "Delivery Appointment",
+    "hideShipper": "Yes",
+    "hideConsignee": "No",
+    "pickupNotes": "Pickup test A",
+    "deliveryNotes": "Delivery test A",
+    "status": "Passed"
+  },
+  {
+    "testCase": "Case14-PA-DA-ShowShipper-ShowConsignee",
+    "shipmentNumber": "7110353591",
+    "step1": "Pickup Appointment",
+    "step2": "Delivery Appointment",
+    "hideShipper": "No",
+    "hideConsignee": "No",
+    "pickupNotes": "Pickup test A",
+    "deliveryNotes": "Delivery test A",
+    "status": "Passed"
+  },
+  {
+    "testCase": "Case15-PA-DA-HideShipper-HideConsignee",
+    "shipmentNumber": "7110353602",
+    "step1": "Pickup Appointment",
+    "step2": "Delivery Appointment",
+    "hideShipper": "Yes",
+    "hideConsignee": "Yes",
+    "pickupNotes": "Pickup test A",
+    "deliveryNotes": "Delivery test A",
+    "status": "Passed"
+  },
+  {
+    "testCase": "Case16-PA-DA-ShowShipper-HideConsignee",
+    "shipmentNumber": "7110353613",
+    "step1": "Pickup Appointment",
+    "step2": "Delivery Appointment",
+    "hideShipper": "No",
+    "hideConsignee": "Yes",
+    "pickupNotes": "Pickup test A",
+    "deliveryNotes": "Delivery test A",
+    "status": "Passed"
+  }
+]

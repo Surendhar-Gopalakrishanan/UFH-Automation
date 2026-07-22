@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 const fs = require('fs');
 const path = require('path');
-const readWriteFile = require("../utilities/configs/readwritejson")
+const readWriteFile = require("../utilities/configs/read-write-json")
 const details = require("../pages/quote-details")
 
 //import { readwritejson } from '../utilities/configs/readwritejson.js';
@@ -9,22 +9,26 @@ const details = require("../pages/quote-details")
 class RateCard {
   constructor(page, testdata) {
 
+    //data-automation-id="txt-negotiated-id"
+
     this.page = page
     this.testdata = testdata
     this.requestBooking = "//*[@automationdata_id='cta-request-booking-id']" //1    
     this.rateCardCompletePricingCTA = "//*[@automationdata_id='cta-complete-pricing-id']" //2
-    this.requestBook = "//*[@automationdata_id='cta-pricing-book-id']" //3
+    this.requestBook = "//*[@automationdata_id='cta-pricing-book-ids']" //3
     this.continueWithoutAccount = "(//*[@automationdata_id='savetemplatemodalbuttonid'])[2]"
     this.numberOfResults = "//*[@automationdata_id='txt-results-id']" //4
     //this.quoteSummaryTitle="//*[@class='row col-lg-12']/span"
     this.quoteSummarySectionList = '//*[@class="row col-lg-12"]/span'
     this.quoteId = "//*[@automationdata_id='lbl-quote-id']" //5
     this.brokerageCheckbox = "//*[@automationdata_id='lbl-add-custom-id']" //6
-    this.brokerageAllCheckbox = "//label[text()=' Import Customs Brokerage']"
+    //this.brokerageAllCheckbox = "//label[text()=' Import Customs Brokerage']"
+    this.brokerageAllCheckbox=".estimate-lane-summary-card__checkbox-with-icon upsgff-checkbox"
     this.numberOfRateCards = '//*[@class="horizontal-rate-card-container mt-1 ng-star-inserted"]'
     this.editShipment="//*[@automationdata_id='cta-edit-id']" //7
     // this.quoteDetails = '.quote-details-cont'
     this.insuranceCheckbox = "//*[@automationdata_id='lbl-add-insurance-id']" //8
+    this.insuranceCheckboxState="//*[@automationdata_id='lbl-add-insurance-id']/div/div[2]"
     this.filterCurrencyDefault = "//*[@automationdata_id='placeholder-change-currency-id']" //9
     this.filterListSecondCurrency = '(//p-dropdownitem)[2]'
     this.filterListFirstCurrency = '(//p-dropdownitem)[1]'
@@ -101,7 +105,7 @@ class RateCard {
   async validateNonConfirmingCharges() {
 
     const quoteDetails = new details(this.page, this.testdata)
-    await quoteDetails.openQuoteModal()
+    await quoteDetails.openDetailsModal();
     await quoteDetails.validateNonConfirmingCharge()
     await quoteDetails.closeQuoteModal()
 
@@ -110,36 +114,48 @@ class RateCard {
 
   async selectBrokerage() {
 
+    //await this.page.pause()
     if(!this.testdata.case.includes("domestic"))
     {
 
-    await this.page.waitForSelector(this.brokerageAllCheckbox)
+    await this.page.locator(this.brokerageAllCheckbox).nth(0).waitFor();
     if (this.testdata.brokerage == 'no') {
-      const value = await this.page.locator(this.brokerageAllCheckbox).getAttribute('data-p-highlight')
-      console.log("value for no " + value)
-      if (`${value}` == 'true')
-        await this.page.locator(this.brokerageAllCheckbox).click()
+      const valueForBothBrokerageCheckBoxes= await this.page.locator(this.brokerageAllCheckbox).all()
+      for(let checkbox of valueForBothBrokerageCheckBoxes)
+      {
+      const valueOfImportCheckbox = await checkbox.locator('div').nth(2).getAttribute('data-p-highlight')
+      const brokerageLabel= await checkbox.getAttribute('formcontrolname')
+      console.log("value for import " + valueOfImportCheckbox)
+      console.log("brokerage label " + brokerageLabel)
+      if (`${valueOfImportCheckbox}` == 'true' && brokerageLabel.includes('Brokerage')){
+        await checkbox.click()}
+      }
     }
 
     if (this.testdata.brokerage == 'yes') {
-      const value = await this.page.locator(this.brokerageAllCheckbox).getAttribute('data-p-highlight')
+      //await this.page.pause()
+      const value = await this.page.locator(this.brokerageAllCheckbox).getAttribute('p-checkbox-label-active')
       console.log("value for yes " + value)
-      if (`${value}` == 'false')
+      if (value == null)
         await this.page.locator(this.brokerageAllCheckbox).click()
     }
+
   }
   }
 
   async selectInsurance() {
 
+    
     if (this.testdata.insurance == 'no') {
-      const value = await this.page.locator(this.insuranceCheckbox).getAttribute('data-p-highlight')
+      const value = await this.page.locator(this.insuranceCheckboxState).getAttribute('data-p-highlight')
       if (`${value}` == 'true')
         await this.page.locator(this.insuranceCheckbox).click()
     }
 
-    if (this.testdata.insurance == 'yes') {
-      const value = await this.page.locator(this.insuranceCheckbox).getAttribute('data-p-highlight')
+    if (this.testdata.insurance === 'yes') {
+     
+      const value = await this.page.locator(this.insuranceCheckboxState).getAttribute('data-p-highlight')
+    
       if (`${value}` == 'false')
         await this.page.locator(this.insuranceCheckbox).click()
     }

@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
-const local = JSON.parse(JSON.stringify(require('../../utilities/testdata/locale.json')))
+const local = JSON.parse(JSON.stringify(require('../../utilities/test-data/locale.json')))
 import { test, expect } from '@playwright/test';
 
 
@@ -55,7 +55,7 @@ if(await page.locator('//*[@class="radio-button__control"]').nth(0).isVisible())
   }
 
   // Save results to JSON
-  const filePath = `utilities/footerlinks/${locale.country}/footer_links_status.json`;
+  const filePath = `utilities/footer-links/${locale.country}/footer_links_status.json`;
   //fs.writeFileSync('footer_links_status.json', JSON.stringify(results, null, 2));
   fs.writeFileSync(filePath, JSON.stringify(results, null, 2));
 

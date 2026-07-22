@@ -1,0 +1,166 @@
+{
+  "landedCostConfig": {
+    "description": "Configuration for Landed Cost Modal Test Execution",
+    "testTimeout": 120000,
+    "retries": 2,
+    "testSuites": {
+      "ui-components": {
+        "description": "UI Component and Layout Testing",
+        "files": [
+          "ui-components/lc-button-visibility.spec.js"
+        ],
+        "priority": "high",
+        "estimatedTime": "15 minutes"
+      },
+      "api-integration": {
+        "description": "API Integration and Data Validation",
+        "files": [
+          "api-integration/cost-breakdown-validation.spec.js",
+          "api-integration/hs-code-search.spec.js"
+        ],
+        "priority": "critical",
+        "estimatedTime": "20 minutes"
+      },
+      "functional": {
+        "description": "End-to-End Functional Workflows",
+        "files": [
+          "functional/complete-workflow.spec.js"
+        ],
+        "priority": "critical",
+        "estimatedTime": "15 minutes"
+      },
+      "permissions": {
+        "description": "User Role and Permission Testing", 
+        "files": [
+          "permissions/user-roles.spec.js"
+        ],
+        "priority": "high",
+        "estimatedTime": "10 minutes"
+      },
+      "error-handling": {
+        "description": "Error Handling and Edge Cases",
+        "files": [
+          "error-handling/edge-cases.spec.js"
+        ],
+        "priority": "medium",
+        "estimatedTime": "12 minutes"
+      }
+    },
+    "testData": {
+      "international_routes": [
+        "China → USA",
+        "Germany → USA", 
+        "UK → Canada",
+        "India → Australia"
+      ],
+      "domestic_routes": [
+        "USA → USA",
+        "Canada → Canada"
+      ],
+      "cross_border": [
+        "USA ↔ Canada"
+      ],
+      "test_commodities": [
+        "Electronics",
+        "Almonds",
+        "Cotton Fabric",
+        "Steel Parts",
+        "Machinery",
+        "Toys"
+      ],
+      "test_currencies": [
+        "USD",
+        "EUR", 
+        "GBP",
+        "CAD",
+        "JPY"
+      ]
+    },
+    "api_endpoints": {
+      "hs_code_classification": "GraphQL mutation classificationsCalculate",
+      "landed_cost_calculation": "/landed-cost/calculations",
+      "expected_response_time": {
+        "hs_code": "< 2 seconds",
+        "landed_cost": "< 3 seconds"
+      }
+    },
+    "user_roles": [
+      {
+        "role": "Sales",
+        "access": "full",
+        "features": ["calculate", "save", "download", "activity_feed", "recently_used"]
+      },
+      {
+        "role": "Pricing", 
+        "access": "full",
+        "features": ["calculate", "save", "download", "activity_feed", "recently_used"]
+      },
+      {
+        "role": "Delegate_with_rates",
+        "access": "full", 
+        "features": ["calculate", "save", "download", "activity_feed", "recently_used"]
+      },
+      {
+        "role": "Delegate_no_rates",
+        "access": "restricted",
+        "features": [],
+        "error_message": "Unavailable due to rate permission. Contact the authorizer for access"
+      },
+      {
+        "role": "UPSers",
+        "access": "full",
+        "features": ["calculate", "save", "download", "activity_feed", "recently_used", "employee_features"]
+      },
+      {
+        "role": "Guest",
+        "access": "limited",
+        "features": ["calculate", "download_only"],
+        "restrictions": ["no_save", "no_activity_feed", "no_recently_used"]
+      }
+    ],
+    "error_scenarios": [
+      {
+        "type": "api_timeout",
+        "expected_behavior": "Show loading, then error message with retry option"
+      },
+      {
+        "type": "invalid_api_response", 
+        "expected_behavior": "Display 'Something went wrong' screen with refresh button"
+      },
+      {
+        "type": "unsupported_destination",
+        "expected_behavior": "Show error on flyout after HS code and service selection"
+      },
+      {
+        "type": "prohibited_commodity",
+        "expected_behavior": "Allow calculation but show warning message"
+      },
+      {
+        "type": "zero_cargo_value",
+        "expected_behavior": "Calculate duties/taxes on zero base, show fees/shipping"
+      }
+    ],
+    "validation_rules": {
+      "cost_formula": "Base Cost + Transportation + Duties + Taxes + Fees = Total Landed Cost",
+      "hs_code_format": "NNNN.NN.NNNN with hierarchical description",
+      "recently_used_limit": 10,
+      "supported_countries": 235,
+      "currency_conversion": "Convert shipping to cargo currency with message",
+      "commodity_change_warning": "You've selected a commodity that's different from your original quote. Transportation costs may vary."
+    },
+    "pdf_requirements": [
+      "Quote ID included",
+      "Download/save date", 
+      "Complete cost breakdown",
+      "Transportation details",
+      "Legal disclaimers",
+      "Commodity change warnings (if applicable)"
+    ],
+    "performance_benchmarks": {
+      "modal_open_time": "< 1 second",
+      "hs_code_search": "< 2 seconds",
+      "landed_cost_calc": "< 3 seconds", 
+      "pdf_generation": "< 5 seconds"
+    }
+  }
+}

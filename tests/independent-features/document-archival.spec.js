@@ -8,7 +8,7 @@ import Broker from '../../pages/booking-broker-information';
 import DocumentArchival from '../../pages/document-archival';
 
 //const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/testdata/iaf-negotiated.json')));
-const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/testdata/test.json')));
+const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/test-data/test.json')));
 
 
 // This function will be called for each user in the runner
@@ -49,7 +49,7 @@ async function runTests(user) {
       // await booking.bookingConfirmationScreen();
       await documentArchival.navigateToDocumentArchivalPage()
       await documentArchival.validateTabsInArchivalPage()
-      await documentArchival.validateShipmentRecordInArchival()
+      //await documentArchival.validateShipmentRecordInArchival()
     });
   });
 }

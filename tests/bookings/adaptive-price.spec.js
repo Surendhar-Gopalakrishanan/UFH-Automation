@@ -8,7 +8,8 @@ import Broker from '../../pages/booking-broker-information';
 import AdaptivePrice from '../../pages/adaptive-price';
 import QuoteDetails from '../../pages/quote-details';
 
-const data = JSON.parse(JSON.stringify(require('../../utilities/testdata/adaptive-rates.json')));
+const data = JSON.parse(JSON.stringify(require('../../utilities/testdata/AdaptiveRates.json')));
+
 async function runTests(user) {
 
     test(`Dynamic Price for ${user.username}`, async ({ page }) => {

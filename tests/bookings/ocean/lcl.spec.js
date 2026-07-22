@@ -6,10 +6,10 @@ const RateCard=require("../../../pages/rate-cards")
 const BookingPage=require("../../../pages/booking-form-steps")
 const ResiLift=require("../../../pages/booking-resilift")
 const Broker=require("../../../pages/booking-broker-information")
-const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/testdata/LCL.json')))
-//const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/testdata/LCL-negotiated.json')))
-const testDataBooking = JSON.parse(JSON.stringify(require('../../../utilities/testdata/Booking-form.json')))
-
+const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/test-data/lcl.json')))
+//const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/test-data/LCL-negotiated.json')))
+const testDataBooking = JSON.parse(JSON.stringify(require('../../../utilities/test-data/booking-form.json')))
+ const { envType } = require('../../../playwright.config');
 
 // This function will be called for each user in the runner
 async function runTests(user) {
@@ -44,6 +44,7 @@ async function runTests(user) {
         await resilift.selectDeliveryResidential();
         await resilift.selectDeliveryLoadingdock();
         await booking.consigneeInformation(broker);
+      //    if (envType !== 'PROD') 
       await booking.approveAndSubmit();
        await booking.bookingConfirmationScreen();
       });

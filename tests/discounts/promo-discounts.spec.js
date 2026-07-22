@@ -8,7 +8,7 @@ import Broker from '../../pages/booking-broker-information';
 import QuoteDetails from '../../pages/quote-details';
 
 
-const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/testdata/PromoDiscounts.json')));
+const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/test-data/promo-discounts.json')));
 //let userType = null;  // Will store the current userType
 
 // This function will be called for each user in the runner

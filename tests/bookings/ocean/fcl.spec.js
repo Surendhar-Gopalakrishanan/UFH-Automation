@@ -6,9 +6,10 @@ const RateCard=require("../../../pages/rate-cards")
 const BookingPage=require("../../../pages/booking-form-steps")
 const ResiLift=require("../../../pages/booking-resilift")
 const Broker=require("../../../pages/booking-broker-information")
-const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/testdata/FCL.json')))
-//const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/testdata/FCL-negotiated.json')))
-const testDataBooking = JSON.parse(JSON.stringify(require('../../../utilities/testdata/Booking-form.json')))
+const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/test-data/FCL.json')))
+//const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/test-data/FCL-negotiated.json')))
+const testDataBooking = JSON.parse(JSON.stringify(require('../../../utilities/test-data/booking-form.json')))
+ const { envType } = require('../../../playwright.config');
 
 async function runTests(user) {
     //const userType = user.userType;  // Set the userType for the current user
@@ -41,6 +42,7 @@ async function runTests(user) {
         await resilift.selectDeliveryResidential()
          await booking.consigneeInformation(broker)
                     
+        //   if (envType !== 'Prod') 
         await booking.approveAndSubmit();
         await booking.bookingConfirmationScreen();
       });

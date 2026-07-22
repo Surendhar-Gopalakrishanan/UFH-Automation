@@ -1,0 +1,52 @@
+{
+
+   "query": "mutation CalculateLandedCost(   $parties: [PartyCreateWorkflowInput!]!   $items: [ItemCreateWorkflowInput!]! $shippingRate: ShipmentRatingCreateWorkflowInput!  $landedCostConfig: LandedCostWorkFlowInput! ) {   partyCreateWorkflow(input: $parties) {     type     id     organization   }   itemCreateWorkflow(input: $items) {     id     amount     productId   }   cartonizeWorkflow { id type items { item { id }}}   shipmentRatingCreateWorkflow(input:$shippingRate) {     id     amount   }   landedCostCalculateWorkflow(input: $landedCostConfig) {     id   amountSubtotals { items duties taxes fees shipping }  duties {  type    item { productId name sku } amount       currency       note  formula description   }     taxes { type   item { productId name sku }    amount       currency       note formula description   }     fees {  type  item { productId name sku }amount       currency       note  formula description   }   } }",
+    "variables": {
+        "parties": [
+            {
+                "type": "ORIGIN",
+                "location": {
+                    "countryCode": "GB"
+                }
+            },
+            {
+                "type": "DESTINATION",
+                "location": {
+                    "countryCode": "US"
+                }
+            }
+        ],
+        "items": [
+            {
+                "hsCode": "9503.00.0073",
+                "countryOfOrigin": "US",
+                "amount": 3181,
+                "currencyCode": "USD",
+                "quantity": 22,
+                "productId": "productId1",
+                "measurements": [
+                    
+                    {
+                        "type": "WEIGHT",
+                        "value": 22,
+                        "unitOfMeasure": "KILOGRAM"
+                    }
+                ],
+                "productComposition": [
+                    {
+                        "material": "plastic",
+                        "percentage": 0
+                    }
+    
+                ]
+            }
+        ],
+        "shippingRate": {
+            "amount": 2797,
+            "currencyCode": "USD",
+            "serviceLevelCode": "UPS-AIR-FREIGHT-CONSOLIDATED"
+        },
+        "landedCostConfig": {}
+    }
+}
+ 

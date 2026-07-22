@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 const fs = require('fs');
 const path = require('path');
-const readWriteFile = require("../utilities/configs/readwritejson")
+const readWriteFile = require("../utilities/configs/read-write-json")
 const details = require("../pages/quote-details")
+
 
 const jsonHandler = new readWriteFile()
 
@@ -41,7 +42,7 @@ class Booking {
         this.tpEmail = "//*[@automationdata_id='thirdemailtextid']"
 
         this.continueStep2 = "//*[@automationdata_id='buttoncontinuesteptwoid']"
-
+       
         this.confirmCheckbox = "//*[@automationdata_id='approvechargescheckid']/div"
         this.submitBooking = "//*[@automationdata_id='buttonbookingsubmitid']"
 
@@ -58,8 +59,31 @@ class Booking {
 
         this.totalCharges = "(//*[@class='total-charges-value']/span)[1]"
 
+        this.saveContactsToAddressBook = '//*[contains(text(),"Save changes to address book ?")]'
+        this.saveContinueCTA='//*[contains(text()," Save & Continue ")]';
+
+        this.importCustomsBrokerage='//*[contains(text()," Import Customs Brokerage")]'
+        this.exportCustomsBrokerage='//*[contains(text()," Export Customs Brokerage")]'
+
+        this.brokerCompanyName='#brokerCompany'
+        this.brokerEmail='#brokerEmail'
+        this.brokerPhone='#phoneNumber'
+        this.upsCustomBrokerageCheckbox = '//*[contains(@class, "upsscs-brokerage-checkbox") and contains(@for, "consent")]';
+    this.saveBookingTemplateCheckbox='//*[@automationdata_id="submitquoteid"]'
+    this.templateName='//*[@automationdata_id="templatenamemodalid"]'
+    this.modalSaveTemplateButton='//*[@automationdata_id="savetemplatemodalbuttonid"]'
     }
 
+
+    async closeCookiesPopup()
+    {
+
+        //*[@id="onetrust-close-btn-container"]/button
+        const cookieCrossButton = await this.page.locator('//*[@id="onetrust-close-btn-container"]/button'); 
+    if (await cookieCrossButton.isVisible()) {
+      await cookieCrossButton.click();
+    }
+    }
 
 
     async shipperCompanyDetails() {
@@ -88,8 +112,11 @@ class Booking {
 
             if (!this.testdata.case.includes('domestic')) {
                 if (this.testdata.incoterm == 'prepaid' && this.testdata.brokerage == 'no')
+                {
+                    await this.selectBrokerage()
                     //if( this.testdata.brokerage == 'no')
                     await broker.brokerDetails()
+                }
                 if (this.testdata.incoterm == 'prepaid' && this.testdata.brokerage == 'yes')
                     // if( this.testdata.brokerage == 'yes')
                     await broker.firstTimeBrokerDetails()
@@ -100,12 +127,62 @@ class Booking {
         }
 
     }
+            async shipperBrokerageOceanCases(broker){
+               
+                try {
+        if (!this.testdata.case.includes('domestic')) {
+            
+            // Case 1: When brokerage is 'no'
+            if (this.testdata.incoterm == 'prepaid' && this.testdata.brokerage == 'no') {
+                // Click continue without entering broker info to trigger validation errors
+                await this.page.click(this.continueStep1);
+                await this.page.waitForTimeout(2000);
+                
+                // Verify error messages are displayed for broker fields
+                const errorMessagesVisible = await this.page.locator('//*[contains(@class, "error") or contains(@class, "invalid")]').count() > 0;
+                console.log('Validation errors displayed:', errorMessagesVisible);
+                
+                // Now enter broker information
+                await this.page.fill(this.brokerCompanyName, "Broker company");
+                await this.page.fill(this.brokerEmail, "test@test.com");
+                await this.page.fill(this.brokerPhone, "123456789");
+                
+                // Call broker details if needed
+                await broker.brokerDetails();
+            }
+            
+            // Case 2: When brokerage is 'yes'
+            if (this.testdata.incoterm == 'prepaid' && this.testdata.brokerage == 'yes') {
+                // Verify UPS custom brokerage checkbox is selected
+                
+                const isChecked = await this.page.locator(this.upsCustomBrokerageCheckbox).isChecked();
+                console.log('UPS Custom Brokerage checkbox is selected:', isChecked);
+                
+              
+                
+                // Call first time broker details
+                await broker.firstTimeBrokerDetails();
+            }
+        }
+    } catch (err) {
+        console.log('Exception while handling ocean brokerage cases:', err);
+        throw err;
+    }
+            }
 
     async shipperInformation(broker) {
 
+        await this.closeCookiesPopup()
+await this.selectCargoReady();
         await this.shipperCompanyDetails()
         await this.shipperContactDetails()
-        //await this.shipperBrokerage(broker)
+        if(this.testdata.mode=='lcl' || this.testdata.mode=='fcl' && this.testdata.checkBrokerage=='yes')
+        {
+            await broker.shipperBrokerageOceanCases()
+        }
+        else{
+        await this.shipperBrokerage(broker)
+        }
         //await this.page.waitForTimeout(5000);
         await this.page.click(this.continueStep1);
 
@@ -145,43 +222,105 @@ class Booking {
 
             // if(!this.testdata.case.includes('domestic'))
             //   {
+            if(this.testdata.mode=='lcl' || this.testdata.mode=='fcl' && this.testdata.checkBrokerage=='yes')
+        {
+            //await this.consigneeBrokerageOceanCases(broker)
+            await broker.consigneeBrokerageOceanCases()
+        }
+        else{
+        
+        
             if ((this.testdata.incoterm == 'collect' || this.testdata.incoterm == 'thirdparty') && this.testdata.brokerage == 'no')
-
-                await broker.brokerDetails()
+                {
+                    await this.selectBrokerage()
+                     await broker.brokerDetails()
+                }
+               
             if ((this.testdata.incoterm == 'collect' || this.testdata.incoterm == 'thirdparty') && this.testdata.brokerage == 'yes')
 
                 await broker.firstTimeBrokerDetails()
             // }
-        }
+        }}
         catch (err) {
             console.log('Exception while providing step 2 broker details', err)
         }
     }
+    async consigneeBrokerageOceanCases(broker){
+        try {
+        if (!this.testdata.case.includes('domestic')) {
+            
+            // Handle third party information if applicable
+            if (this.testdata.incoterm == 'thirdparty') {
+                await this.thirdPartyInformation();
+            }
+            
+            // Case 1: When brokerage is 'no' for collect or thirdparty
+            if ((this.testdata.incoterm == 'collect' || this.testdata.incoterm == 'thirdparty') && this.testdata.brokerage == 'no') {
+                // Click continue without entering broker info to trigger validation errors
+                await this.page.click(this.continueStep2);
+                await this.page.waitForTimeout(2000);
+                
+                // Verify error messages are displayed for broker fields
+                const errorMessagesVisible = await this.page.locator('//*[contains(@class, "error") or contains(@class, "invalid")]').count() > 0;
+                console.log('Consignee validation errors displayed:', errorMessagesVisible);
+                
+                // Now enter broker information
+                await this.page.fill(this.brokerCompanyName, "Broker company");
+                await this.page.fill(this.brokerEmail, "test@test.com");
+                await this.page.fill(this.brokerPhone, "123456789");
+                
+                // Call broker details
+                await broker.brokerDetails();
+            }
+            
+            // Case 2: When brokerage is 'yes' for collect or thirdparty
+            if ((this.testdata.incoterm == 'collect' || this.testdata.incoterm == 'thirdparty') && this.testdata.brokerage == 'yes') {
+                // Verify UPS custom brokerage checkbox is selected
+                
+                const isChecked = await this.page.locator(this.upsCustomBrokerageCheckbox).isChecked();
+                console.log('Consignee - UPS Custom Brokerage checkbox is selected:', isChecked);
+                
+                // Verify first time broker radio button is displayed
+              
+                
+                // Call first time broker details
+                await broker.firstTimeBrokerDetails();
+            }
+        }
+    } catch (err) {
+        console.log('Exception while handling consignee ocean brokerage cases:', err);
+        throw err;
+    }
+
+    }
 
     async consigneeInformation(broker) {
         try {
-
+await this.cargoDeliveryDate();
             await this.consigneeCompanyDetails()
             await this.consigneeContactDetails()
-           // await this.consigneeBrokerage(broker)
+            await this.consigneeBrokerage(broker)
             // await this.page.waitForTimeout(2000);
+
+            //await this.page.pause()
             const isEnabled = await this.page.locator(this.continueStep2).isEnabled();
             console.log("Is continue button enabled?", isEnabled);
             // await this.page.locator(this.continueStep2).click();
 
-            await this.page.screenshot({ path: '/results/screenshots/step2.png' })
+            //await this.page.screenshot({ path: '/results/screenshots/step2.png' })
 
 
-            await this.page.waitForSelector("[automationdata_id='buttoncontinuesteptwoid']", { timeout: 10000 });
-            await this.page.locator(this.continueStep2).click()
-
-            await this.page.waitForTimeout(5000);
+            //await this.page.waitForSelector("[automationdata_id='buttoncontinuesteptwoid']", { timeout: 10000 });
+           // await this.page.locator(this.continueStep2).click()
+             await this.page.click(this.continueStep2);
+            //await this.page.waitForTimeout(5000);
         }
         catch (err) {
             console.error('Exception while providing consignee information:', err);
         }
 
     }
+    
 
     async thirdPartyInformation() {
 
@@ -213,10 +352,12 @@ class Booking {
             //await this.page.waitForTimeout(5000)
             await this.page.waitForSelector(this.confirmCheckbox)
             //await this.page.waitForTimeout(10000)
+            await this.saveBookingTemplate();
             await this.page.click(this.confirmCheckbox);
 
             await this.page.locator(this.submitBooking).click()
             await this.page.waitForTimeout(10000)
+            await this.page.pause()
             // const [response] = await Promise.all([
             //     this.page.waitForResponse(response => response.url().includes('/SubmitBooking') && { timeout: 60000 }), // Filter by URL
 
@@ -229,10 +370,11 @@ class Booking {
             )
             ]);
             await this.page.waitForSelector(this.shipmentNumber)
-            const request = response.request();
+            const request = await response.request();
             const requestHeaders = await request.headers(); // Or request.headers() for lowercased headers
 
-            console.log('traceparent:', requestHeaders['traceparent']);
+            console.log('traceparent:', await requestHeaders['traceparent']);
+           
 
         }
         catch (error) {
@@ -267,9 +409,13 @@ class Booking {
             await jsonHandler.writeJSONFileAppend(fileName, dataToSave)
             await this.validateDetailsOnBookingConfirmationScreen();
             
+            // Return shipment number for reporting
+            return shipmentNumberValue;
+            
         }
         catch (err) {
             console.log("Excetion ion Booking confirmation screen" + err)
+            return null;
         }
 
     }
@@ -364,6 +510,69 @@ class Booking {
 
     }
 
+    async saveChangesToAddressBook()
+    {
+        await this.page.locator(this.saveChangesToAddressBook).isVisible();
+        await this.page.locator(this.saveContinueCTA)
+    }
+
+    async selectBrokerage()
+    {
+        if((await this.testdata.brokerage=='no') && this.testdata.mode=='lcl' || this.testdata.mode=='fcl')
+        // enter borker info which is mandatory
+    {
+        //enter broker info
+        await this.page.fill(this.brokerCompanyName,"Broker company")
+        await this.page.fill(this.brokerEmail,"test@test.com")
+        await this.page.fill(this.brokerPhone,"123456789")   
+    }
+    }
+
+    async selectCargoReady()
+    
+{
+    
+    await this.page.locator('//*[@automationdata_id="cargoReadyDateId"]').click()
+}
+async cargoDeliveryDate()
+{
+    await this.page.locator('//*[@automationdata_id="deliveryWindowId"]').click()
+}
+// save booking template
+// After clicking the confirm checkbox
+async saveBookingTemplate(){
+await this.page.click(this.saveBookingTemplateCheckbox);
+////*[@automationdata_id="submitquoteid"]
+// Generate a unique template name
+const now = new Date();
+const dateTimeString = [
+  now.getFullYear(),
+  String(now.getMonth() + 1).padStart(2, '0'),
+  String(now.getDate()).padStart(2, '0'),
+  String(now.getHours()).padStart(2, '0'),
+  String(now.getMinutes()).padStart(2, '0'),
+  String(now.getSeconds()).padStart(2, '0')
+].join('');
+let templateName ;
+if(this.testdata.productType=='FCL' || this.testdata.productType=='LCL'){
+ templateName = `${this.testdata.productType}brokonc${this.testdata.brokerage}brokonbs${this.testdata.brokerageRemovedOnBooking}${dateTimeString}`;
+ console.log(`Generated template name: ${templateName}`);
+}
+else{
+   templateName = `${this.testdata.mode}${this.testdata.productType}${this.testdata.brokerage}ratecard${dateTimeString}`; 
+console.log(`Generated template name: ${templateName}`);
 }
 
+// Click the "Save as Template" button (replace with actual selector)
+
+
+// Fill in the template name (replace with actual selector)
+await this.page.fill(this.templateName, templateName);
+
+// Confirm saving the template (replace with actual selector)
+await this.page.click(this.modalSaveTemplateButton);
+
+}
+
+}
 module.exports = Booking;

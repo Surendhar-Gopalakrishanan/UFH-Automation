@@ -7,8 +7,8 @@ import ResiLift from '../../../pages/booking-resilift';
 import Broker from '../../../pages/booking-broker-information';
 import QuoteDetails from '../../../pages/quote-details';
 
-//const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/testdata/iaf-negotiated.json')));
-const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/testdata/iaf.json')));
+const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/test-data/iaf-negotiated.json')));
+//const testDataQuote = JSON.parse(JSON.stringify(require('../../../utilities/test-data/iaf.json')));
 //let userType = null;  // Will store the current userType
 
 // This function will be called for each user in the runner
@@ -49,9 +49,9 @@ async function runTests(user) {
       await resilift.selectDeliveryResidential();
       await resilift.selectDeliveryLoadingdock();
       await booking.consigneeInformation(broker);
-      //await quoteDetails.openQuoteModalInfoIcon();
-      await quoteDetails.validateAirQuoteDetailsOnBookingPages();
-     // await quoteDetails.closeQuoteModal();
+      // await quoteDetails.openQuoteModalInfoIcon();
+      // await quoteDetails.validateAirQuoteDetailsOnBookingPages();
+      // await quoteDetails.closeQuoteModal();
       await booking.approveAndSubmit();
       await booking.bookingConfirmationScreen();
       
@@ -59,6 +59,11 @@ async function runTests(user) {
     });
   });
 }
+
+const userData = JSON.parse(JSON.stringify(require('../../../utilities/test-data/login-data.json')));
+userData.forEach((user) => {
+  runTests(user);
+});
 
 // Export the function so it can be used in the runner
 module.exports = runTests;

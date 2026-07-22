@@ -1,0 +1,92 @@
+[
+    {
+        "mode": "air",
+        "case": "Special-Chars-Basic-Punctuation",
+        "productType": "International Air Freight",
+        "account": "none",
+        "movementType": "DTD",
+        "fromCountry": "United States of America",
+        "fromCity": "NEW YORK, NY 10001",
+        "toCountry": "China",
+        "toCity": "SHANGHAI, 200000",
+        
+        "incoterm": "Collect",
+       
+        "brokerage": "no",
+        "insurance": "no",
+        "commodityDesc": "Books",
+        "cargoValue": "5000",
+        "dimensions": "cargoDetails",
+        "comments": "Special delivery - 特别送货 - Livraison spéciale - Entrega especial",
+        "firstTimeBroker": "no",
+        "brokerCompany": "Test & Company Ltd.",
+        "brokerEmail": "test.special@example.com",
+        "brokerCountryCode": "+1 (US)",
+        "brokerPhone": "1234567890",
+        "bookingStep1": {
+            "companyName": "Smith & Jones Co. (USA)",
+            "shipperAddress": "123 Main St., Apt #5-B",
+            "resiAddress": "yes",
+            "loadingDock": "yes",
+            "contactName": "John-Paul O'Brien :/",
+            "countryCode": "+1 (US)",
+            "phone": "1234567890",
+            "email": "amrita.jha@publicissapient.com"
+        },
+        "bookingStep2": {
+            "companyName": "Brown & Sons Ltd. (UK)",
+            "consigneeAddress": "456 King's Road, Suite #10-C",
+            "resiAddress": "no",
+            "loadingDock": "no",
+            "contactName": "Mary-Jane Smith :/",
+            "countryCode": "+1 (US)",
+            "phone": "1234567890",
+            "email": "amrita.jha@publicissapient.com"
+        }
+    },
+    {
+        "mode": "lcl",
+        "case": "Special-Chars-Basic-Punctuation",
+        "productType": "LCL",
+        "account": "none",
+        "movementType":"ATD",
+        
+       "fromCountry":"united states of america",
+        "fromPort":"atlanta",
+         "toCountry":"china mainland",
+        "toCity":"SHANGHAI, 200000",
+         "incoterm":"collect",
+         "brokerage" : "yes",
+         "insurance" : "yes",
+         "commodityDesc":"Boxes or Cartons",
+         "cargoValue":"1000",
+         "dimensions":"cargoDetails",
+         
+        "comments": "Special delivery - 特别送货 - Livraison spéciale - Entrega especial",
+        "firstTimeBroker": "yes",
+        "brokerCompany": "Test & Company Ltd.",
+        "brokerEmail": "test.special@example.com",
+        "brokerCountryCode": "+1 (US)",
+        "brokerPhone": "1234567890",
+        "bookingStep1": {
+            "companyName": "Smith & Jones Co. (USA)",
+            "shipperAddress": "123 Main St., Apt #5-B",
+            "resiAddress": "yes",
+            "loadingDock": "yes",
+            "contactName": "John-Paul O'Brien :/",
+            "countryCode": "+1 (US)",
+            "phone": "1234567890",
+            "email": "amrita.jha@publicissapient.com"
+        },
+        "bookingStep2": {
+            "companyName": "Brown & Sons Ltd. (UK)",
+            "consigneeAddress": "456 King's Road, Suite #10-C",
+            "resiAddress": "no",
+            "loadingDock": "no",
+            "contactName": "Mary-Jane Smith :/",
+            "countryCode": "+1 (US)",
+            "phone": "1234567890",
+            "email": "amrita.jha@publicissapient.com"
+        }
+    }
+]

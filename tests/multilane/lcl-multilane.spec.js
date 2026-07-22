@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 import { rawListeners } from 'process';
 const LoginPage=require("../../pages/login-page-tags")
 const QuotePage=require("../../pages/quote-form")
-const Multilane=require("../../pages/multilane")
-const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/testdata/LCL-multilane.json')))
+const Multilane=require("../../pages/multi-lane")
+const testDataQuote = JSON.parse(JSON.stringify(require('../../utilities/test-data/lcl-multilane.json')))
 // This function will be called for each user in the runner
 //async function runTests(user) {
 
@@ -14,8 +14,10 @@ test.describe(`LCL multilane filters testing for`, function(){
     testDataQuote.forEach((data) => {
       //test(`LCL multilane quote ${data.movementType} ${data.case} for ${user.username}`, async ({ page }) => {
         //console.log("Running test case:", data.case, "for user:", user.username);
-        test(`LCL multilane quote ${data.movementType} ${data.case}`, async ({ page }) => {
+        test(`LCL multilane quote ${data.movementType} ${data.case}`, async ({ context }) => {
           //console.log("Running test case:", data.case, "for user:", user.username);
+          await context.clearCookies();
+      const page = await context.newPage();
         const login = new LoginPage(page,"Sales");
         const quote = new QuotePage(page, data);
         const multilane = new Multilane(page, expect,data);
@@ -23,11 +25,16 @@ test.describe(`LCL multilane filters testing for`, function(){
         await quote.createMultilaneQuote();
         await multilane.validateMultilaneRateCardFilter();
         await multilane.validateMultilaneRatecardList();
-       
+       await page.close();
         
       });
     }
-  )
+  );
+   test.afterEach(async ({ page }) => {
+//await page.close();
+    // Clear cookies after each test to ensure a clean state
+    await page.context().clearCookies();
+  });
 })
 
   
